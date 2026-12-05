@@ -8,6 +8,7 @@
 <link rel="icon" href="./assets/ui/cursor-black.svg">
 <link rel="stylesheet" href="./robot-case.css?v=2026120514">
 <link rel="stylesheet" href="./carrier-page.css?v=20261205">
+<link rel="stylesheet" href="./case-visual.css?v=2026120518">
 </head>
 <body id="top">
 <main class="story">
@@ -42,7 +43,7 @@
       <div><b>项目类型</b><p>物流 B 端 · 移动端 APP<br>体验重设计 / 视觉与原型</p></div>
       <div><b>工作内容</b><p>体验走查 / 信息架构<br>UI 设计 / 交互原型</p></div>
       <div><b>项目阶段</b><p>自主改版，非甲方委托<br>界面与原型已产出</p></div>
-      <div><b>界面范围</b><p>12 个核心界面<br>1 套可操作原型</p></div>
+      <div><b>界面范围</b><p>12 个承运端界面<br>1 套原型（不含司机端）</p></div>
     </div>
   </section>
 
@@ -87,7 +88,7 @@
       <div>
         <span class="ch-kick">Product User Groups</span>
         <h2>使用群体</h2>
-        <p class="note">同一条运输业务上有三种人。本次界面面向承运端（负责人与调度），司机作为协作方出现在运单、追踪与结算信息里。</p>
+        <p class="note">同一条运输业务上有三种人。本次界面面向承运端（负责人与调度）；司机使用独立的司机端 APP 完成接单、报节点与签收，承运端承接的是这些动作回来的结果，不重复司机的操作。司机端界面不在本次展示范围内。</p>
       </div>
       <b class="ch-no">02</b>
     </header>
@@ -114,13 +115,13 @@
         </dl>
       </article>
       <article>
-        <small>DRIVER / COLLABORATOR</small>
-        <h3>司机（协作方）</h3>
+        <small>DRIVER · DRIVER APP</small>
+        <h3>司机（有独立司机端）</h3>
         <dl>
           <dt>主要动作</dt>
-          <dd>接单、报节点、看结算</dd>
+          <dd>在司机端接单、报节点、上传回单</dd>
           <dt>关注信息</dt>
-          <dd>下一趟去哪、这趟多少钱、什么时候结算；在承运端以司机卡片与联系入口出现。</dd>
+          <dd>下一趟去哪、这趟多少钱、什么时候结算；承运端只呈现任务状态、联系入口与回单结果。</dd>
         </dl>
       </article>
     </div>
@@ -234,7 +235,7 @@
       <div>
         <span class="ch-kick">Product Structure</span>
         <h2>产品结构</h2>
-        <p class="note">底部四个 tab 只描述界面归属，真正的组织方式是三条任务链：每条链都从待办出发，在确认动作处结束，再回到待办。</p>
+        <p class="note">底部四个 tab 只描述界面归属，真正的组织方式是三条任务链：每条链都从待办出发，在确认动作处结束，再回到待办。运单进度、回单与结算这些记录由司机端产生，承运端负责组织、核对与确认。</p>
       </div>
       <b class="ch-no">04</b>
     </header>
@@ -649,5 +650,6 @@
   });
 })();
 </script>
+<script src="./case-ui.js?v=2026120518" defer></script>
 </body>
 </html>
