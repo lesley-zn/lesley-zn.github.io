@@ -1,0 +1,161 @@
+/* ============================================================
+   火车智能装车 · 「其他界面」平铺墙
+   参考省域数仓平台的做法：把同源页面像设计稿一样斜置铺开，
+   出血到画面两侧，形成一块「设计桌面」，而不是再排一遍长列表。
+   ============================================================ */
+
+.wall {
+  position: relative;
+  margin: 12px -8% 0;
+  padding: 64px 0 72px;
+  background:
+    radial-gradient(900px 420px at 18% 0%, rgba(38, 138, 255, 0.06), transparent 70%),
+    #f1f3f7;
+  overflow: hidden;
+}
+
+.wall-inner {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px 16px;
+  width: 118%;
+  margin-left: -9%;
+  transform: rotate(-4.5deg);
+  transform-origin: 50% 50%;
+}
+
+.wall-item {
+  position: relative;
+  margin: 0;
+  padding: 5px 5px 0;
+  border: 1px solid #e3e8f0;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgba(16, 47, 79, 0.06),
+    0 18px 38px -18px rgba(16, 47, 79, 0.28);
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.wall-item:nth-child(5n + 2),
+.wall-item:nth-child(5n + 4) {
+  transform: translateY(40px);
+}
+
+.wall-item:nth-child(5n + 3) {
+  transform: translateY(-22px);
+}
+
+.wall-item:hover {
+  z-index: 3;
+  transform: translateY(-10px);
+  box-shadow:
+    0 2px 4px rgba(16, 47, 79, 0.08),
+    0 30px 60px -22px rgba(16, 47, 79, 0.38);
+}
+
+.wall-item:nth-child(5n + 2):hover,
+.wall-item:nth-child(5n + 4):hover {
+  transform: translateY(30px);
+}
+
+.wall-item button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.wall-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+  background: #e9eef6;
+}
+
+.wall-item figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 4px 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-3);
+  letter-spacing: 0.02em;
+}
+
+.wall-item figcaption b {
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.wall-item figcaption small {
+  font: 600 10px/1.5 Arial, sans-serif;
+  color: var(--ink-4);
+  letter-spacing: 0.08em;
+}
+
+/* 页脚说明：补一句这堆页面为什么放在一起 */
+.wall-note {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin: 34px auto 0;
+  max-width: 780px;
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--ink-3);
+}
+
+.wall-note b {
+  flex: 0 0 auto;
+  font: 600 10px/1.5 Arial, sans-serif;
+  letter-spacing: 0.1em;
+  color: var(--blue);
+}
+
+@media (max-width: 1180px) {
+  .wall-inner {
+    width: 112%;
+    margin-left: -6%;
+    gap: 18px 16px;
+  }
+}
+
+@media (max-width: 860px) {
+  .wall {
+    margin-inline: -6%;
+    padding: 44px 0 48px;
+  }
+
+  .wall-inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    margin-left: 0;
+    transform: none;
+    gap: 16px 14px;
+  }
+
+  .wall-item:nth-child(5n + 2),
+  .wall-item:nth-child(5n + 3),
+  .wall-item:nth-child(5n + 4) {
+    transform: none;
+  }
+
+  .wall-item:hover,
+  .wall-item:nth-child(5n + 2):hover,
+  .wall-item:nth-child(5n + 4):hover {
+    transform: none;
+  }
+
+  .wall-note {
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 26px;
+    padding: 0 6px;
+  }
+}
