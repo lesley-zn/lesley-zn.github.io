@@ -1,1 +1,853 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="重卡充换电网络运营平台完整项目案例：项目背景、设计分析、内容结构、设计过程、视觉规范、地图与设备设计、首页动效及完整界面。"><title>重卡充换电网络运营平台 · 朱宁作品集</title><link rel="stylesheet" href="./energy-case.css?v=body-step-2"><script src="./energy-case.js?v=20261110-type2" defer></script></head><body id="top"><main class="case-artboard" id="case-artboard"><section class="background-board"><header class="chapter-title"><span>项目背景</span><h2>PROJECT<br>BACKGROUND</h2></header><div class="background-illustration"><img src="https://lesley-zn.github.io/personal-portfolio/assets/energy/overview-terrain.svg" alt=""></div><div class="background-copy"><h1>重卡充换电网络运营平台</h1><p>新能源重卡的运输运营，连接着站点、设备、车辆与电池。平台围绕充换电网络，集中展示能源供给、设备作业、车辆调度与维修任务，让全域状态与现场信息在同一个系统中衔接。</p><h3>项目目标</h3><p>以运营总览建立全局判断，以站控视图进入现场作业，以电池和车辆详情定位具体对象，再通过设备告警与维修工单跟进问题。界面采用冷青蓝驾驶舱语言，在密集业务信息中建立清晰的阅读次序。</p><div class="case-project-tags"><span>工业可视化</span><span>充换电运营</span><span>车辆调度</span><span>设备运维</span></div></div></section><section class="research-board"><header class="chapter-title"><span>设计分析</span><h2>PROGRAMME</h2></header><p class="section-intro">从业务对象、使用场景与信息诉求出发，梳理平台需要表达的内容。</p><div class="programme-layout"><div class="programme-objects"><article><img src="https://lesley-zn.github.io/personal-portfolio/assets/energy/iso-station.svg" alt=""><h3>站点与设备</h3><p>站点容量、仓位状态、充电作业与现场设备</p></article><article><img src="https://lesley-zn.github.io/personal-portfolio/assets/energy/iso-battery.svg" alt=""><h3>电池与能源</h3><p>在站与在车电池、SOC、电压电流与故障</p></article><article><img src="https://lesley-zn.github.io/personal-portfolio/assets/energy/iso-truck.svg" alt=""><h3>车辆与任务</h3><p>油电车辆、运单、位置、轨迹与能源记录</p></article><article><img src="https://lesley-zn.github.io/personal-portfolio/assets/energy/iso-people.svg" alt=""><h3>人员与运维</h3><p>责任人员、维修计划、优先级与处理状态</p></article></div><div class="direction-list"><h3>内容表达方向</h3><article><b>全局可见</b><p>总览先呈现核心指标、站网与趋势，建立整体运行态势。</p></article><article><b>对象明确</b><p>使用地图、场景和结构图连接站点、设备、电池与车辆。</p></article><article><b>状态清楚</b><p>通过数据层级与语义颜色，区分运行、空闲、故障和任务优先级。</p></article></div></div></section><section class="analysis-board"><header class="chapter-title"><span>项目需求分析</span><h2>PROJECT</h2></header><div class="analysis-circles"><article><h3>信息密集</h3><span>INFORMATION</span><b>明确主次</b><p>核心指标先行<br>辅助信息分层组织</p></article><i>↔</i><article><h3>对象复杂</h3><span>BUSINESS OBJECTS</span><b>建立关系</b><p>站点、设备、车辆与电池<br>以统一结构建立联系</p></article><i>↔</i><article><h3>状态变化</h3><span>MONITORING</span><b>突出反馈</b><p>用状态色与克制动效<br>表达运行与异常</p></article></div></section><section class="structure-board"><div class="center-heading"><h2>工作内容梳理</h2><p>围绕能源、车辆与设备，将监测、作业和维修内容串联起来。</p></div><div class="structure-columns"><article><h3>场景梳理</h3><div class="tree"><b>重卡充换电网络</b><div><strong>全域运营</strong><span>核心指标 / 站网分布 / 资源统计 / 趋势与报警</span></div><div><strong>站点作业</strong><span>平面与立体站控 / 换电步骤 / 八仓状态 / 充电设备</span></div><div><strong>能源监测</strong><span>在站与在车电池 / 电池箱健康 / 电压电流 / 故障记录</span></div></div></article><article><h3>功能梳理</h3><div class="tree"><b>从整体态势进入具体对象</b><div><strong>车辆调度</strong><span>新能源与燃油车辆 / 运单 / 任务 / 详情 / 轨迹回放</span></div><div><strong>充电运营</strong><span>设备矩阵 / 设备详情 / 充电量 / 订单趋势 / 告警</span></div><div><strong>维修管理</strong><span>工单列表 / 详情 / 创建 / 计划与责任人员 / 优先级</span></div></div></article></div></section><section class="plan-board"><div class="center-heading"><h2>项目设计过程</h2><p>从业务内容到视觉表达，再从核心场景扩展到完整页面。</p></div><div class="process-plan"><div class="plan-scale"><span>内容分析</span><span>视觉定义</span><span>核心场景</span><span>系统统一</span><span>细节完善</span></div><div class="plan-row" style="--step:0"><b>内容梳理</b><span>归纳站点、设备、车辆、电池与维修字段</span></div><div class="plan-row" style="--step:1"><b>视觉定义</b><span>确定标题舱、色彩、字体与面板层次</span></div><div class="plan-row" style="--step:2"><b>核心场景</b><span>建立地图、站房、车辆与设备的空间关系</span></div><div class="plan-row" style="--step:3"><b>界面延展</b><span>完成监测、调度、设备与维修流程页面</span></div><div class="plan-row" style="--step:4"><b>细节校准</b><span>调整字号、间距、状态色、弹窗与信息密度</span></div><div class="plan-row" style="--step:5"><b>完整呈现</b><span>统一展示页面与动态运行效果</span></div></div></section><section class="map-board"><div class="center-heading"><span class="watermark">DESIGN COMPOSITION</span><h2>地图可视化内容</h2><p>在同一地图空间中，连接站网、运行链路与业务对象。</p></div><div class="map-layers"><img src="https://lesley-zn.github.io/personal-portfolio/assets/energy/overview-terrain.svg" alt="立体站网地图"><div><h3>数据层</h3><p>关键运营指标与各类资源统计。</p><h3>对象层</h3><p>站点、电池、车辆及运输链路。</p><h3>地理层</h3><p>区域轮廓、地图分区、厚度与环境光。</p></div></div><div class="element-row"><article><h3>点元素</h3><img src="https://lesley-zn.github.io/personal-portfolio/assets/energy/iso-station.svg" alt="站点图标"><p>站点与车辆对象</p></article><article><h3>线元素</h3><div class="route-example"><i></i><b></b><i></i></div><p>连接关系与运输光轨</p></article><article><h3>面元素</h3><img src="https://lesley-zn.github.io/personal-portfolio/assets/energy/regional-scene.svg" alt="区域分布示意"><p>区域底图与信息分区</p></article></div></section><section class="spec-board"><div class="center-heading"><span class="watermark">DESIGN SPECIFICATION</span><h2>设计规范</h2></div><div class="spec-block"><h3>图标语言 <small>ICON SYSTEM</small></h3><div class="icon-strip"><div><img src="https://lesley-zn.github.io/personal-portfolio/assets/energy/iso-station.svg" alt="站点"><span>站点</span></div><div><img src="https://lesley-zn.github.io/personal-portfolio/assets/energy/iso-battery.svg" alt="电池"><span>电池</span></div><div><img src="https://lesley-zn.github.io/personal-portfolio/assets/energy/iso-truck.svg" alt="车辆"><span>车辆</span></div><div><img src="https://lesley-zn.github.io/personal-portfolio/assets/energy/iso-people.svg" alt="人员"><span>人员</span></div><div><img src="https://lesley-zn.github.io/personal-portfolio/assets/energy/iso-carbon.svg" alt="减排"><span>减排</span></div></div><p class="spec-caption">同一套冷色结构、明暗层次与细轮廓，在不同业务页面中保持一致。</p><h3 class="spec-subheading">色彩规范 <small>COLOR APPLICATIONS</small></h3><div class="color-strip six"><div style="--color:#071320"><b>主背景</b><span>#071320</span></div><div style="--color:#173448"><b>结构深蓝</b><span>#173448</span></div><div style="--color:#91c9db"><b>冰蓝数据</b><span>#91C9DB</span></div><div style="--color:#059669"><b>空闲</b><span>#059669</span></div><div style="--color:#F97316"><b>故障 / 紧急</b><span>#F97316</span></div><div style="--color:#B9ACF3"><b>辅助指标</b><span>#B9ACF3</span></div></div></div><div class="spec-block"><h3>文字规范 <small>TYPOGRAPHY</small></h3><div class="type-grid"><div><strong class="case-din">132348</strong><p>DIN 风格 / 加粗主数值 / 约 30–35 px</p></div><div><h4>苹方 · 重卡充换电运营驾驶舱</h4><p>正文与业务字段 / 14–16 px</p><h5>标题、状态与说明保持清晰层级</h5><p>关键状态使用独立颜色，中文不依赖装饰性英文或数字编号。</p></div></div></div><div class="spec-block"><h3>状态与面板 <small>COMPONENTS</small></h3><div class="state-spec-grid"><article><span class="state-idle">空闲</span><p>单一状态标签，14 px 苹方</p></article><article><span class="state-fault">故障</span><p>橙色状态，不重复小字与圆点</p></article><article><b>计划与人员</b><p>明确分组、对齐与字段间距</p></article></div></div></section><section class="layout-board"><div class="center-heading"><span class="watermark">DESIGN COMPOSITION</span><h2>视觉架构</h2><p>地图、设备、数据与反馈，构成清晰的信息层级。</p></div><div class="layer-demo"><img src="https://lesley-zn.github.io/personal-portfolio/assets/energy/batterybox-wire.svg" alt="电池箱结构"><div><h3>场景结构</h3><p>保留设备与站房关系，减少遮挡与过强的金属反射。</p><h3>信息结构</h3><p>以概要指标、对象详情和记录明细逐层展开。</p><h3>反馈结构</h3><p>以状态颜色、进度和告警提示表达变化。</p></div></div><div class="center-heading"><h2>结构布局</h2><p>1920 × 1080 画布，监测大屏与业务详情遵循同一套间距和分区逻辑。</p></div><div class="layout-diagram"><header>标题舱 / 系统导航 / 运行状态</header><aside>资源统计<br>设备信息</aside><div>地图 / 设备主视觉</div><aside>运行状态<br>业务统计</aside><footer>趋势图表 / 明细信息 / 告警记录</footer></div><div class="layout-diagram detail-layout-spec"><header>页面标题 / 对象标识 / 业务操作</header><aside>对象档案<br>归属信息</aside><div>核心指标 / 状态与详情</div><aside>关联对象<br>计划与人员</aside><footer>记录 / 列表 / 信息反馈</footer></div></section><section class="motion-board"><div class="center-heading"><span class="watermark">DESIGN IN MOTION</span><h2>首页动态设计效果</h2><p>运输光轨与数值自动变化，直接呈现运营状态。</p></div><figure class="design-board"><iframe src="./energy-boards/overview.html" title="运营总览完整画面" loading="lazy" tabindex="-1"></iframe><figcaption>运营总览</figcaption></figure></section><section class="detail-board"><div class="center-heading"><span class="watermark">DESIGN COMPOSITION</span><h2>弹窗界面</h2><p>以紧凑比例组织设备、电量与业务字段，明确标题与内容层级。</p></div><figure class="design-board"><iframe src="./energy-boards/battery-detail.html" title="电池信息完整画面" loading="lazy" tabindex="-1"></iframe><figcaption>电池信息</figcaption></figure></section><section class="screens-board" id="screens"><div class="center-heading"><span class="watermark">DESIGN COMPOSITION</span><h2>界面展示与解析</h2><p>所有设计按业务场景依次展开，无需点击切换。</p></div><article class="screen-section"><div class="screen-heading"><div><h3>立体站控</h3><p>保留左侧电池柜、右侧重卡、顶部吊装结构及透明站房的关系，统一为冷青蓝色调。</p></div></div><figure class="design-board"><iframe src="./energy-boards/station-3d.html" title="立体站控完整画面" loading="lazy" tabindex="-1"></iframe><figcaption>立体站控</figcaption></figure></article><article class="screen-section"><div class="screen-heading"><div><h3>平面站控</h3><p>从车辆俯视位置进入八仓状态，集中表达取放仓、作业步骤、传感器与连接器信息。</p></div></div><figure class="design-board"><iframe src="./energy-boards/station-flat.html" title="平面站控完整画面" loading="lazy" tabindex="-1"></iframe><figcaption>平面站控</figcaption></figure></article><article class="screen-section"><div class="screen-heading"><div><h3>电池监测</h3><p>区分在站与在车电池，保留站点与车队统计、电量阈值、区域分布与对象详情。</p></div></div><figure class="design-board"><iframe src="./energy-boards/battery.html" title="电池监测完整画面" loading="lazy" tabindex="-1"></iframe><figcaption>电池监测</figcaption></figure></article><article class="screen-section"><div class="screen-heading"><div><h3>电池箱运行监测</h3><p>围绕设备结构展示健康状况、SOC、电压电流、温度、充放电统计与故障。</p></div></div><figure class="design-board"><iframe src="./energy-boards/batterybox.html" title="电池箱运行监测完整画面" loading="lazy" tabindex="-1"></iframe><figcaption>电池箱运行监测</figcaption></figure></article><article class="screen-section"><div class="screen-heading"><div><h3>新能源车辆调度</h3><p>车辆信息、SOC与电池编号，与运单、任务和告警同屏组织。</p></div></div><figure class="design-board"><iframe src="./energy-boards/vehicles.html" title="新能源车辆调度完整画面" loading="lazy" tabindex="-1"></iframe><figcaption>新能源车辆调度</figcaption></figure></article><article class="screen-section"><div class="screen-heading"><div><h3>燃油车辆调度</h3><p>按燃料类型切换车辆字段，保留剩余油量与调度信息。</p></div></div><figure class="design-board"><iframe src="./energy-boards/fuel.html" title="燃油车辆调度完整画面" loading="lazy" tabindex="-1"></iframe><figcaption>燃油车辆调度</figcaption></figure></article><article class="screen-section"><div class="screen-heading"><div><h3>车辆详情</h3><p>将车辆档案、累计运营指标、电池信息与最近一次换电记录分组呈现。</p></div></div><figure class="design-board"><iframe src="./energy-boards/vehicle-detail.html" title="车辆详情完整画面" loading="lazy" tabindex="-1"></iframe><figcaption>车辆详情</figcaption></figure></article><article class="screen-section"><div class="screen-heading"><div><h3>车辆轨迹</h3><p>以日期、播放速度、进度与节点组织轨迹回放，清晰表达车辆位置。</p></div></div><figure class="design-board"><iframe src="./energy-boards/trajectory.html" title="车辆轨迹完整画面" loading="lazy" tabindex="-1"></iframe><figcaption>车辆轨迹</figcaption></figure></article><article class="screen-section"><div class="screen-heading"><div><h3>充电站监测</h3><p>设备矩阵区分运行状态，保留车牌、电量、剩余时间、趋势与告警。</p></div></div><figure class="design-board"><iframe src="./energy-boards/charging.html" title="充电站监测完整画面" loading="lazy" tabindex="-1"></iframe><figcaption>充电站监测</figcaption></figure></article><article class="screen-section"><div class="screen-heading"><div><h3>充电订单趋势</h3><p>以订单视角查看充电站的统计变化，保持与充电量视图一致的框架。</p></div></div><figure class="design-board"><iframe src="./energy-boards/orders.html" title="充电订单趋势完整画面" loading="lazy" tabindex="-1"></iframe><figcaption>充电订单趋势</figcaption></figure></article><article class="screen-section"><div class="screen-heading"><div><h3>充电设备详情</h3><p>通过连接关系展示充电设备与车辆，突出SOC、电量、剩余时间和当前记录。</p></div></div><figure class="design-board"><iframe src="./energy-boards/charger-detail.html" title="充电设备详情完整画面" loading="lazy" tabindex="-1"></iframe><figcaption>充电设备详情</figcaption></figure></article><article class="screen-section"><div class="screen-heading"><div><h3>维修工单</h3><p>完整保留工单字段，突出优先级、状态、计划与人员，整理筛选和表格密度。</p></div></div><figure class="design-board"><iframe src="./energy-boards/tickets.html" title="维修工单完整画面" loading="lazy" tabindex="-1"></iframe><figcaption>维修工单</figcaption></figure></article><article class="screen-section"><div class="screen-heading"><div><h3>维修工单详情</h3><p>故障与设备归属分区呈现，计划时间和责任人员分组对齐，处理记录集中查看。</p></div></div><figure class="design-board"><iframe src="./energy-boards/ticket-detail.html" title="维修工单详情完整画面" loading="lazy" tabindex="-1"></iframe><figcaption>维修工单详情</figcaption></figure></article><article class="screen-section"><div class="screen-heading"><div><h3>创建维修工单</h3><p>将基本信息、故障设备、计划人员分区填写，右侧摘要与内容同步。</p></div></div><figure class="design-board"><iframe src="./energy-boards/ticket-create.html" title="创建维修工单完整画面" loading="lazy" tabindex="-1"></iframe><figcaption>创建维修工单</figcaption></figure></article></section><section class="complete-board"><div class="center-heading"><span class="watermark">DESIGN COMPLETION</span><h2>完成内容</h2><p>从全域运营到设备细节，形成统一的工业运营驾驶舱。</p></div><div class="completion-count"><b>54+<span>界面总数</span></b><b>25<span>大屏类展示（张）</span></b><b>4<span>动态化展示（张）</span></b></div><div class="case-end-cover"><img src="https://lesley-zn.github.io/personal-portfolio/assets/energy/cover-display.png" alt="重卡充换电网络运营平台项目封面" loading="lazy"></div><p class="case-data-note">页面使用设计样例数据，区域、轨迹及设备结构按示意表达。</p></section></main><nav class="case-tools" aria-label="项目浏览"><a href="./projects.html#energy" aria-label="返回项目">↶</a><button id="case-zoom" aria-label="放大查看" aria-pressed="false">＋</button><a href="#top" aria-label="回到顶部">↑</a></nav></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="重卡充换电网络运营平台设计案例：按网络、站点、资产三级组织界面，包含网络运营首页、站控系统、换电站三维、车辆调度、电池监测与维修工单，共 14 张界面稿与 3 版三维场景。">
+<title>重卡充换电网络运营平台 · 朱宁作品集</title>
+<link rel="icon" href="./assets/ui/cursor-black.svg">
+<link rel="stylesheet" href="./robot-case.css?v=2026120514">
+<link rel="stylesheet" href="./energy-page.css?v=20261205">
+</head>
+<body id="top">
+<main class="story">
+
+  <!-- 首屏 -->
+  <section class="ehero" aria-label="项目首屏">
+    <div class="ehero-inner">
+      <div class="ehero-copy">
+        <span class="ehero-kick">Heavy Truck Battery Swap Network / 2024</span>
+        <h1>一张网，三座站，<span>一千八百块电池。</span></h1>
+        <p>重卡换电不是把充电桩换成换电站，而是把「站—车—电池—人」放进同一个运营视图。总部要看网络够不够、稳不稳；值守要知道此刻哪一仓能换；运维要判断一块电池还能不能用。这套界面按网络、站点、资产三级组织，让三种问题各有一块屏。</p>
+        <div class="ehero-facts">
+          <span><b>14</b>张界面稿</span>
+          <span><b>3</b>版换电站三维</span>
+          <span><b>4</b>个详情弹层</span>
+          <span><b>3</b>级信息层级</span>
+        </div>
+      </div>
+      <figure class="ehero-card">
+        <img src="./assets/energy/hero-cover.webp" width="1000" height="1000" alt="重卡充换电网络运营平台封面：深色环境中的终端设备展示网络运营大屏，画面左下角为项目名称" fetchpriority="high" decoding="async">
+        <figcaption>网络运营平台 · 大屏形态</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 项目信息 -->
+  <section class="lede" aria-labelledby="lede-title">
+    <h2 class="lede-title" id="lede-title">重卡充换电网络运营平台<span>Battery Swap Network Operation Platform</span></h2>
+    <p class="lede-copy">面向新能源重卡的充换电网络运营系统。一个网络里同时存在总部、站点、电池与车辆四类对象，界面按「网络级看总量、站点级看仓位、资产级看单体」三层收敛，深色大屏承接实时监控，浅色后台承接维修工单。页内数值均为设计稿示例数据，用于说明信息结构与字段关系。</p>
+    <div class="lede-meta">
+      <div><b>项目类型</b><p>工业能源 B 端 · 充换电运营<br>网络大屏 + 站控 + 资产监测</p></div>
+      <div><b>工作内容</b><p>需求梳理 / 信息架构<br>大屏与后台界面 / 三维场景需求</p></div>
+      <div><b>项目阶段</b><p>界面稿与视觉规范已产出<br>三维场景方案已定稿</p></div>
+      <div><b>界面范围</b><p>14 张界面稿<br>3 版换电站三维</p></div>
+    </div>
+  </section>
+
+  <!-- 01 项目背景 -->
+  <section class="ch" id="background">
+    <header class="ch-head">
+      <div>
+        <span class="ch-kick">About The Project</span>
+        <h2>项目背景</h2>
+      </div>
+      <b class="ch-no">01</b>
+    </header>
+
+    <div class="prose">
+      <p>重卡电动化先在矿区、钢厂、港口短倒和干线接驳里跑通，原因很直接：这些场景路线固定、里程可测、车队集中，补能方式可以从「停车充电几小时」换成「进站换电几分钟」。车一旦按班次跑起来，换电站就不再是一台设备，而是一个由仓位、换电机器人、电池、排队车辆共同组成的运营单元。</p>
+      <p>问题随之出现：一个网络里有三座站、二十四个仓位、一千八百多块电池、五十多台车。总部想知道今天这个网跑得好不好，得同时打开站控系统看仓位、打开车联网看车辆、打开电池平台看健康、再翻运维台账看故障。四套界面各说各话，同一块电池在不同系统里甚至不是同一个名字。</p>
+      <p>这个项目的设计工作，是把这四套口径收进一套界面体系：网络级只回答「够不够、稳不稳」，站点级只回答「这一仓这一枪现在什么状态」，资产级只回答「这块电池还能不能继续用」。三级之间靠对象 ID 串联，而不是靠人记。</p>
+    </div>
+
+    <div class="notes">
+      <div>
+        <b>01</b>
+        <h3>一个网络，三种时间尺度</h3>
+        <p>总部的判断以天和月为单位，值守的判断以分钟为单位，电池的判断以循环次数为单位。同一屏里混着三种节奏，谁都不好用。</p>
+      </div>
+      <div>
+        <b>02</b>
+        <h3>换电的核心是仓位，不是总量</h3>
+        <p>「今天换了多少次」是结果，「现在还剩几个仓能换」才是现场决策依据。界面必须把仓位当成基本单元。</p>
+      </div>
+      <div>
+        <b>03</b>
+        <h3>电池是资产，不是配件</h3>
+        <p>一块电池在站里、在车上、在维修间，健康与位置都要能被追溯。没有 ID 主线，运维只能靠电话找电池。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 使用群体 -->
+  <section class="ch" id="users">
+    <header class="ch-head">
+      <div>
+        <span class="ch-kick">Product User Groups</span>
+        <h2>使用群体</h2>
+        <p class="note">同一条换电业务上站着四类人：看网的人、看站的人、看电池的人、看车的人。界面按「总量 / 仓位 / 单体 / 在途」划分信息重点。</p>
+      </div>
+      <b class="ch-no">02</b>
+    </header>
+
+    <div class="roles is-four">
+      <article>
+        <small>NETWORK OPERATOR</small>
+        <h3>网络运营</h3>
+        <dl>
+          <dt>主要动作</dt>
+          <dd>跨站对比、看运力与人员、处理汇总告警</dd>
+          <dt>关注信息</dt>
+          <dd>接入车辆数、今日换电次数、电池总量与容量、各站仓位占用、换电排名与告警汇总。</dd>
+        </dl>
+      </article>
+      <article>
+        <small>STATION OPERATOR</small>
+        <h3>站控值守</h3>
+        <dl>
+          <dt>主要动作</dt>
+          <dd>盯换电流程、判断可换仓位、处理站内报警</dd>
+          <dt>关注信息</dt>
+          <dd>当前步骤、取放仓位、每仓 SOC 与剩余时间、排队车辆、四路实时视频。</dd>
+        </dl>
+      </article>
+      <article>
+        <small>BATTERY &amp; MAINTENANCE</small>
+        <h3>电池与运维</h3>
+        <dl>
+          <dt>主要动作</dt>
+          <dd>看电池健康、定位故障单体、派维修工单</dd>
+          <dt>关注信息</dt>
+          <dd>电池箱编号、SOC 与温度、电压电流曲线、故障描述、工单状态与责任人。</dd>
+        </dl>
+      </article>
+      <article>
+        <small>FLEET DISPATCHER</small>
+        <h3>车队调度</h3>
+        <dl>
+          <dt>主要动作</dt>
+          <dd>派单、盯在途、看电量与轨迹</dd>
+          <dt>关注信息</dt>
+          <dd>在线车辆、低电车辆、运单完成情况、车辆位置与历史轨迹回放。</dd>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  <!-- 03 设计目标 -->
+  <section class="ch" id="goals">
+    <header class="ch-head">
+      <div>
+        <span class="ch-kick">Design Goals &amp; Reasoning</span>
+        <h2>设计目标与思路</h2>
+        <p class="note">把四类业务动作翻译成三条设计判断，再由现场约束逐条推导出界面落点。</p>
+      </div>
+      <b class="ch-no">03</b>
+    </header>
+
+    <div class="goal">
+      <div>
+        <h3>业务动作</h3>
+        <ul>
+          <li>看网络</li>
+          <li>看站</li>
+          <li>看电池</li>
+          <li>看车</li>
+        </ul>
+      </div>
+      <div class="strategy">
+        <h3>设计策略</h3>
+        <ul>
+          <li>一级一屏，不把三层塞进一屏</li>
+          <li>状态用同一套语义，颜色不重定义</li>
+          <li>异常必须带位置：站—仓—电池 ID</li>
+        </ul>
+      </div>
+      <div>
+        <h3>体验结果</h3>
+        <ul>
+          <li>层级清楚</li>
+          <li>状态一致</li>
+          <li>可定位</li>
+          <li>可回放</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="reason">
+      <div class="reason-row">
+        <div class="reason-cell">
+          <b>CONSTRAINT 01</b>
+          <h3>三座站、二十四个仓位、上千块电池</h3>
+          <p>总部不可能逐仓看，逐仓的界面给到总部只会变成噪音。</p>
+        </div>
+        <div class="reason-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+        <div class="reason-cell">
+          <b>DECISION 01</b>
+          <h3>网络级只做聚合与对比</h3>
+          <p>总量、构成、排名、告警四件事占满一屏，明细交给下钻。</p>
+        </div>
+        <div class="reason-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+        <div class="reason-cell is-landing">
+          <b>LANDING 01</b>
+          <h3>网络运营首页</h3>
+          <p>顶部指标带 + 中央地图 + 资产、人员、排名、告警四块分区。</p>
+        </div>
+      </div>
+
+      <div class="reason-row">
+        <div class="reason-cell">
+          <b>CONSTRAINT 02</b>
+          <h3>值守的判断依据是「这一仓能不能换」</h3>
+          <p>统计图无法回答「还有几个空仓」，也无法回答「哪块电池充到 100%」。</p>
+        </div>
+        <div class="reason-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+        <div class="reason-cell">
+          <b>DECISION 02</b>
+          <h3>仓位卡片作为站点级的基本单元</h3>
+          <p>每张卡直接给 SOC、车牌、电量、剩余时间，状态用颜色说话。</p>
+        </div>
+        <div class="reason-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+        <div class="reason-cell is-landing">
+          <b>LANDING 02</b>
+          <h3>站控系统 · 站点监控与换电站</h3>
+          <p>仓位网格 + 换电五步流程条 + 实时视频 + 站内告警。</p>
+        </div>
+      </div>
+
+      <div class="reason-row">
+        <div class="reason-cell">
+          <b>CONSTRAINT 03</b>
+          <h3>BMS 给的是告警码，运维要的是结论</h3>
+          <p>「电芯温度过高」在哪块电池、哪一个仓位、还能不能继续跑，原系统里对不上。</p>
+        </div>
+        <div class="reason-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+        <div class="reason-cell">
+          <b>DECISION 03</b>
+          <h3>以电池 ID 为主线绑定空间与数据</h3>
+          <p>三维箱体、实时电压电流、健康曲线、故障清单同屏同源。</p>
+        </div>
+        <div class="reason-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+        <div class="reason-cell is-landing">
+          <b>LANDING 03</b>
+          <h3>电池仓与电池详情</h3>
+          <p>电池箱三维 + 双仪表实时值 + 七日 SOC + 中文故障列表。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 产品结构 -->
+  <section class="ch" id="structure">
+    <header class="ch-head">
+      <div>
+        <span class="ch-kick">Product Structure</span>
+        <h2>产品结构</h2>
+        <p class="note">按「网络—站点—资产」三级组织，车辆调度与运维后台作为两条横向链路挂在三级之上。</p>
+      </div>
+      <b class="ch-no">04</b>
+    </header>
+
+    <div class="tree">
+      <article>
+        <h3>网络与站点</h3>
+        <em>NETWORK &amp; STATION · DARK</em>
+        <ul>
+          <li><span>01</span>网络运营首页：站点、车辆、人员、电池总量与告警汇总</li>
+          <li><span>02</span>站控系统 · 站点监控：仓位网格与充电趋势</li>
+          <li><span>03</span>站控系统 · 换电站：换电五步、取放仓位、实时视频</li>
+          <li><span>04</span>换电站三维：实体站体与换电箱组</li>
+        </ul>
+      </article>
+      <article>
+        <h3>资产与运维</h3>
+        <em>ASSET &amp; MAINTENANCE · DARK + LIGHT</em>
+        <ul>
+          <li><span>01</span>车辆调度：车辆地图、运单完成、车辆报警</li>
+          <li><span>02</span>车辆详情 / 车辆轨迹：身份、累计数据、回放</li>
+          <li><span>03</span>电池监测：在站电池与车辆电池</li>
+          <li><span>04</span>电池仓 / 电池详情：健康、电压电流、故障清单</li>
+          <li><span>05</span>维修工单：浅色后台，派单与关单</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="path">
+      <strong>网络</strong><i>→</i>站点<i>→</i>换电仓<i>→</i>电池<i>→</i>车辆
+    </div>
+  </section>
+
+  <!-- 05 视觉规范 -->
+  <section class="ch" id="visual">
+    <header class="ch-head">
+      <div>
+        <span class="ch-kick">Visual System</span>
+        <h2>视觉规范</h2>
+        <p class="note">深色承担实时监控，浅色承担久坐填单。两套形态共用同一套状态语义：同一种状态在任何页面都是同一种颜色与同一种说法。</p>
+      </div>
+      <b class="ch-no">05</b>
+    </header>
+
+    <div class="spec">
+      <div class="spec-block is-deep">
+        <h3>深色 · 大屏形态</h3>
+        <small>DASHBOARD / REAL-TIME</small>
+        <div class="swatches">
+          <div><i style="background:#061026"></i><em>#061026</em></div>
+          <div><i style="background:#071430"></i><em>#071430</em></div>
+          <div><i style="background:#0B1F3B"></i><em>#0B1F3B</em></div>
+          <div><i style="background:#1670DF"></i><em>#1670DF</em></div>
+          <div><i style="background:#58E4FF"></i><em>#58E4FF</em></div>
+        </div>
+        <p class="spec-legend">底色 / 面板 / 分隔描边 / 主操作 / 数据青。面板之间只用 1px 描边区分，不叠投影；预警橙 #FFAD2D 只在告警与待机状态出现，不做装饰色。</p>
+        <div class="state-row">
+          <span class="s-ok">正常 · 已充满</span>
+          <span class="s-info">充电中</span>
+          <span class="s-warn">待机 · 预警</span>
+          <span class="s-err">故障</span>
+          <span class="s-idle">离线</span>
+        </div>
+      </div>
+
+      <div class="spec-block">
+        <h3>浅色 · 后台形态</h3>
+        <small>MANAGEMENT / TICKETS</small>
+        <div class="swatches">
+          <div><i style="background:#F6F7FA"></i><em>#F6F7FA</em></div>
+          <div><i style="background:#FFFFFF"></i><em>#FFFFFF</em></div>
+          <div><i style="background:#E6EEF9"></i><em>#E6EEF9</em></div>
+          <div><i style="background:#152446"></i><em>#152446</em></div>
+          <div><i style="background:#1670DF"></i><em>#1670DF</em></div>
+        </div>
+        <p class="spec-legend">页面底 / 卡片 / 表头与选中行 / 深色侧栏 / 主操作。侧栏保持深蓝，从大屏进入后台时视觉不跳；内容区切白底，承载高密度表格与长时间录入。</p>
+        <div class="state-row">
+          <span class="s-warn">待处理</span>
+          <span class="s-info">待验收</span>
+          <span class="s-ok">已完成</span>
+          <span class="s-idle">已关闭</span>
+        </div>
+        <p class="field-note">工单状态用同一组色：橙为待处理、蓝为待验收、绿为已完成、灰为已关闭；优先级另外用「紧急 / 一般」两档文字，不靠颜色单独表意。</p>
+      </div>
+    </div>
+
+    <div class="comp">
+      <div>
+        <h3>操作与输入</h3>
+        <small>BUTTON / FIELD</small>
+        <div class="btn-row">
+          <button class="sample-btn" type="button" tabindex="-1">＋ 创建工单</button>
+          <button class="sample-btn is-ghost" type="button" tabindex="-1">重置</button>
+          <button class="sample-btn is-link" type="button" tabindex="-1">批量删除</button>
+        </div>
+        <div class="sample-field">请输入电池 ID / 车牌号 / 联系电话</div>
+        <p class="field-note">主操作固定蓝色，次操作描边，批量与危险动作降为文字按钮并靠右。搜索框同时接受电池 ID、车牌与电话，因为现场三种都用来找人找车。</p>
+      </div>
+      <div>
+        <h3>仓位卡字段</h3>
+        <small>SLOT CARD</small>
+        <table class="table-sample">
+          <thead>
+            <tr><th>仓位</th><th>电池 ID</th><th>SOC</th><th>状态</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1# 仓</td><td>1221415985</td><td>85%</td><td>充电中</td></tr>
+            <tr><td>2# 仓</td><td>1221415680</td><td>100%</td><td>已充满</td></tr>
+            <tr><td>3# 仓</td><td>1221415680</td><td>—</td><td>待机中</td></tr>
+          </tbody>
+        </table>
+        <p class="field-note">站点级只保留四个字段：仓号、电池 ID、SOC、状态。车牌与剩余时间在卡片副行出现，因为值守最先看的是「有没有满电的仓」。</p>
+      </div>
+    </div>
+
+    <div class="comp">
+      <div>
+        <h3>字阶</h3>
+        <small>TYPE SCALE</small>
+        <ul class="type-scale">
+          <li><b style="font-size:22px">网络运营平台</b><span>页面与系统标题</span></li>
+          <li><b style="font-size:17px">站点概览 / 换电箱组</b><span>模块标题</span></li>
+          <li><b style="font-size:14px">仓位编号 / 电池 ID</b><span>表头与标签</span></li>
+          <li><b style="font-size:13px">SOC 85% · 剩余 08 分 12 秒</b><span>正文与数值</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>地图与栅格</h3>
+        <small>MAP / GRID</small>
+        <p class="field-note" style="font-size:13px;line-height:2;color:#71717a">大屏按 1920×1080 设计，左右各一列窄面板、中央地图始终为唯一视觉锚点，面板宽度按信息类型固定。地图上站点用青标、燃油车用橙标、电动车用青标，轨迹为一条青色实线加起终点气泡——颜色只用于区分对象，不用于装饰。弹层压在地图之上而非替换地图，关掉后视野不丢。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 首页 · 网络运营 -->
+  <section class="ch" id="overview">
+    <header class="ch-head">
+      <div>
+        <span class="ch-kick">网络级 · 01 / Network</span>
+        <h2>网络运营首页</h2>
+        <p class="note">总部每天只看一屏：这个网接入多少车、今天换了多少次、电池池子有多大、人够不够、哪里在报警。</p>
+      </div>
+      <b class="ch-no">06</b>
+    </header>
+
+    <figure class="shot">
+      <button class="shot-btn" type="button" data-full="./assets/energy/overview.webp" aria-label="放大查看网络运营首页">
+        <img src="./assets/energy/overview.webp" width="1920" height="1080" alt="网络运营首页：顶部指标带为接入车辆数量、今日充电电量、今日换电次数、今日换电车辆与累计减碳；左侧电站统计与电池统计；中央中国地图带站点弧线连线；右侧人员统计与车辆换电排名；底部为七日换电充电统计、电池包状态监视、车辆状态监视与报警信息表" decoding="async">
+      </button>
+      <figcaption>网络运营首页 · 指标带 + 地图锚点 + 资产 / 人员 / 排名 / 告警四分区的 1920×1080 大屏</figcaption>
+    </figure>
+
+    <div class="notes">
+      <div>
+        <b>01</b>
+        <h3>顶部只留一条指标带</h3>
+        <p>接入车辆数量、今日充电电量、今日换电次数、今日换电车辆、累计减碳五项横排，用同一种数字写法。指标不再铺成卡片墙，给中央地图让出高度。</p>
+      </div>
+      <div>
+        <b>02</b>
+        <h3>地图是唯一的视觉锚点</h3>
+        <p>站点与车辆之间用弧线连接，弧线密度就是运力流向。左侧放资产（站数、仓位数、电池总量与容量），右侧放人（总人数、出车、值班、休假）与换电排名，一眼看清「谁在跑」。</p>
+      </div>
+      <div>
+        <b>03</b>
+        <h3>底部三块图各答一问</h3>
+        <p>七日趋势答「波动大不大」，两个环形答「构成是什么」，右侧表格答「具体是谁在报警」——趋势用图、追溯用表，不混在一张图上。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 站点监控 -->
+  <section class="ch" id="site">
+    <header class="ch-head">
+      <div>
+        <span class="ch-kick">站点级 · 02 / Station</span>
+        <h2>站点监控</h2>
+        <p class="note">进入单站，界面从「网络总量」切到「仓位状态」。左侧是站的功率与趋势，中央是充电枪与仓位网格，底部是实时视频与告警。</p>
+      </div>
+      <b class="ch-no">07</b>
+    </header>
+
+    <div class="pair">
+      <figure>
+        <button class="shot-btn" type="button" data-full="./assets/energy/site-orders.webp" aria-label="放大查看站点监控 · 订单趋势">
+          <img src="./assets/energy/site-orders.webp" width="1920" height="1080" alt="站点监控界面（订单趋势态）：顶部今日与本月充电量、充电订单指标，状态统计为空闲 26、充电中 26、已充满 2、离线 2、故障 0；中央为充电枪卡片网格；左下站点概览与充电趋势折线图；底部实时监控四路视频与告警信息表" decoding="async">
+        </button>
+        <figcaption>订单趋势态 · 折线看走势</figcaption>
+      </figure>
+      <figure>
+        <button class="shot-btn" type="button" data-full="./assets/energy/site-charging.webp" aria-label="放大查看站点监控 · 充电趋势">
+          <img src="./assets/energy/site-charging.webp" width="1920" height="1080" alt="站点监控界面（充电趋势态）：同一屏左下的图表切换为充电电量趋势与订单趋势的堆叠柱状图，其余区域与订单趋势态一致" decoding="async">
+        </button>
+        <figcaption>充电趋势态 · 堆叠柱看构成</figcaption>
+      </figure>
+    </div>
+
+    <div class="notes">
+      <div>
+        <b>01</b>
+        <h3>一屏两种读法，不换页面</h3>
+        <p>趋势区做「充电电量趋势 / 充电订单趋势」两个 Tab：一个给折线看走势，一个给堆叠柱看构成。切换只换图，不换布局，值守的视线不用重新找位置。</p>
+      </div>
+      <div>
+        <b>02</b>
+        <h3>仓位卡是原子单位</h3>
+        <p>每张卡给 SOC 环、车牌号、电量与剩余时间，颜色直接对应空闲、充电中、已充满、故障、离线。二十六个仓位的状态可以在一屏之内读完。</p>
+      </div>
+      <div>
+        <b>03</b>
+        <h3>顶部状态条与卡片同语义</h3>
+        <p>空闲 26 / 充电中 26 / 已充满 2 / 离线 2 / 故障 0 与卡片颜色一一对应，熟练用户只看这一行就知道要不要处理，不用扫全屏。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 换电站 -->
+  <section class="ch" id="station">
+    <header class="ch-head">
+      <div>
+        <span class="ch-kick">站点级 · 03 / Station</span>
+        <h2>换电站</h2>
+        <p class="note">站点监控回答「电够不够」，换电站回答「这一单换电走到哪一步」。所以这一屏的主角是流程与取放仓位，而不是功率。</p>
+      </div>
+      <b class="ch-no">08</b>
+    </header>
+
+    <div class="flow" aria-label="自动换电五个步骤">
+      <div class="flow-step is-active"><i>1</i><b>启动</b></div>
+      <div class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h13M12 6l6 6-6 6"/></svg></div>
+      <div class="flow-step"><i>2</i><b>车辆到位</b></div>
+      <div class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h13M12 6l6 6-6 6"/></svg></div>
+      <div class="flow-step"><i>3</i><b>换电中</b></div>
+      <div class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h13M12 6l6 6-6 6"/></svg></div>
+      <div class="flow-step"><i>4</i><b>完成</b></div>
+      <div class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h13M12 6l6 6-6 6"/></svg></div>
+      <div class="flow-step"><i>5</i><b>出站</b></div>
+    </div>
+
+    <figure class="shot">
+      <button class="shot-btn" type="button" data-full="./assets/energy/station.webp" aria-label="放大查看换电站界面">
+        <img src="./assets/energy/station.webp" width="1920" height="1080" alt="换电站界面：顶部为站点名、车牌、取放仓位与运营天数、注册车辆、排队车辆、总仓位、充电中与可换电池数量；中部为自动换电五步流程与八个仓位卡片（含 SOC、电池 ID、状态）；左侧换电站状态与充电统计；底部实时监控与告警信息" decoding="async">
+      </button>
+      <figcaption>换电站 · 五步流程条 + 八仓位网格 + 站内告警</figcaption>
+    </figure>
+
+    <div class="notes">
+      <div>
+        <b>01</b>
+        <h3>流程常驻，不靠记</h3>
+        <p>启动 → 车辆到位 → 换电中 → 完成 → 出站五步固定在顶部，当前步高亮。值守不必记住流程，抬头就知道卡在哪一步。</p>
+      </div>
+      <div>
+        <b>02</b>
+        <h3>取放仓位写进标题行</h3>
+        <p>车牌、取仓位 2、放仓位 5、可换电电池个数放在同一行，因为现场最常问的两句就是「这车放几号」和「还有几个能换」。</p>
+      </div>
+      <div>
+        <b>03</b>
+        <h3>告警与视频同屏</h3>
+        <p>四路实时监控在左下，告警表在正下方。看到「2# 换电站 5# 电池仓 充电故障」时，画面就在同一屏，不需要另开窗口核对。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 换电站三维 -->
+  <section class="ch" id="station3d">
+    <header class="ch-head">
+      <div>
+        <span class="ch-kick">站点级 · 04 / 3D Scene</span>
+        <h2>换电站三维</h2>
+        <p class="note">同一座站，用实体模型替代平铺卡片：八个电池柜、吊装轨道、待换车辆按真实位置摆放，值守靠位置而不是编号理解现场。</p>
+      </div>
+      <b class="ch-no">09</b>
+    </header>
+
+    <figure class="shot">
+      <button class="shot-btn" type="button" data-full="./assets/energy/station-3d.webp" aria-label="放大查看换电站三维界面">
+        <img src="./assets/energy/station-3d.webp" width="1920" height="1080" alt="换电站三维界面：中央为站体三维模型，含八个电池柜、顶部吊装轨道与站内待换车辆；右侧为换电箱组八格卡片与车辆信息；左侧为换电站状态、充电统计与实时监控；底部为告警信息表" decoding="async">
+      </button>
+      <figcaption>换电站三维 · 实体站体 + 右侧换电箱组 + 车辆信息</figcaption>
+    </figure>
+
+    <div class="trio" style="margin-top:44px">
+      <figure>
+        <img src="./assets/energy/render-pbr.webp" width="1400" height="788" alt="换电站三维渲染的 PBR 材质版本：金属与砂面材质、深灰背景、站体与卡车" decoding="async">
+        <figcaption>PBR 材质版 · 对外汇报与方案说明</figcaption>
+      </figure>
+      <figure>
+        <img src="./assets/energy/render-atmosphere.webp" width="1400" height="752" alt="换电站三维渲染的氛围版本：玻璃顶棚、青蓝色雾气与柔光" decoding="async">
+        <figcaption>氛围版 · 首屏与封面使用</figcaption>
+      </figure>
+      <figure>
+        <img src="./assets/energy/render-technical.webp" width="1400" height="765" alt="换电站三维渲染的技术线框版本：等轴测青色描边线框，展示结构与站位关系" decoding="async">
+        <figcaption>线框技术版 · 内部评审与结构说明</figcaption>
+      </figure>
+    </div>
+
+    <div class="notes">
+      <div>
+        <b>01</b>
+        <h3>位置信息优先于编号</h3>
+        <p>现场人员说的是「左边第三柜」，不是「3# 仓」。三维把八个柜、轨道与车位按真实关系摆好，减少一次「编号—位置」的心算。</p>
+      </div>
+      <div>
+        <b>02</b>
+        <h3>三维旁边保留同一套卡片</h3>
+        <p>右侧换电箱组仍是八格卡片，给 SOC 与状态数值。三维给空间感，卡片给数字，两者读的是同一份数据。</p>
+      </div>
+      <div>
+        <b>03</b>
+        <h3>三种画法服务三个场合</h3>
+        <p>材质版用于对外汇报，氛围版用于首屏与封面，线框版用于内部评审。同一模型三套输出，避免每个场合重做一次。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 车辆调度 -->
+  <section class="ch" id="vehicles">
+    <header class="ch-head">
+      <div>
+        <span class="ch-kick">资产级 · 05 / Fleet</span>
+        <h2>车辆调度</h2>
+        <p class="note">车是换电业务的另一端。这一屏把「有多少车、多少在跑、多少快没电」和「今天五百单完成了多少」放在一起看。</p>
+      </div>
+      <b class="ch-no">10</b>
+    </header>
+
+    <div class="pair">
+      <figure>
+        <button class="shot-btn" type="button" data-full="./assets/energy/vehicles.webp" aria-label="放大查看车辆调度 · 新能源车">
+          <img src="./assets/energy/vehicles.webp" width="1920" height="1080" alt="车辆调度界面（新能源车态）：左侧车辆统计为总数 52、燃油车 2、新能源车 50、在线 40、低电 20、离线 12；中央地图带电动车图标与车辆信息弹窗（车牌、燃料类型、电池 ID、SOC、司机、电话、位置）；右侧今日运单统计与完成情况、车辆报警" decoding="async">
+        </button>
+        <figcaption>新能源车态 · 弹窗给电池信息</figcaption>
+      </figure>
+      <figure>
+        <button class="shot-btn" type="button" data-full="./assets/energy/vehicles-fuel.webp" aria-label="放大查看车辆调度 · 燃油车">
+          <img src="./assets/energy/vehicles-fuel.webp" width="1920" height="1080" alt="车辆调度界面（燃油车态）：同一屏上弹窗切换为燃油车，字段改为燃料类型与剩余油量，入口收敛为车辆详情、车辆轨迹、告警信息" decoding="async">
+        </button>
+        <figcaption>燃油车态 · 字段换成剩余油量</figcaption>
+      </figure>
+    </div>
+
+    <div class="notes">
+      <div>
+        <b>01</b>
+        <h3>两种能源，两种颜色</h3>
+        <p>地图上燃油车用橙色车标、电动车用青色车标，车牌前也标「油 / 电」。同一个车队混编时，扫一眼就知道哪些车受换电网络约束。</p>
+      </div>
+      <div>
+        <b>02</b>
+        <h3>低电数量直接给结论</h3>
+        <p>左侧四个数字：总数 52、在线 40、低电 20、离线 12。低电二十台本身就是运营风险，不需要用户再去两张图里算一遍。</p>
+      </div>
+      <div>
+        <b>03</b>
+        <h3>运单与报警并排</h3>
+        <p>右侧上方是运力（今日 500 单，待执行 232 / 已完成 268），下方是风险（偏离预定轨迹、停驶超时、越界告警）。两类信息属于同一班人，不该分两页。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 车辆详情与轨迹 -->
+  <section class="ch" id="trace">
+    <header class="ch-head">
+      <div>
+        <span class="ch-kick">资产级 · 06 / Vehicle Detail</span>
+        <h2>车辆详情与轨迹</h2>
+        <p class="note">从地图上点开一台车，先回答「这是谁、跑了多少」，再回答「它今天怎么走的」。两个弹层都压在地图上，关掉即回到全局。</p>
+      </div>
+      <b class="ch-no">11</b>
+    </header>
+
+    <div class="pair">
+      <figure>
+        <button class="shot-btn" type="button" data-full="./assets/energy/vehicle-detail.webp" aria-label="放大查看车辆详情">
+          <img src="./assets/energy/vehicle-detail.webp" width="1920" height="1080" alt="车辆详情弹层：车辆信息含车牌号、所属公司、司机、联系电话、累计行驶里程、累计耗电、累计换电次数、累计减碳贡献；车辆电池含电池 ID、当前电量、电池类型、换电时间、换电站" decoding="async">
+        </button>
+        <figcaption>车辆详情 · 身份 / 累计数据 / 当前电池三段</figcaption>
+      </figure>
+      <figure>
+        <button class="shot-btn" type="button" data-full="./assets/energy/trajectory.webp" aria-label="放大查看车辆轨迹回放">
+          <img src="./assets/energy/trajectory.webp" width="1920" height="1080" alt="车辆轨迹弹层：顶部为车牌、所属公司与司机信息，中部为日期选择与播放、暂停、倍速控制，地图上以青色实线绘制当日轨迹并标注起点、终点与途经点" decoding="async">
+        </button>
+        <figcaption>车辆轨迹 · 日期 + 播放 / 倍速 / 起终点</figcaption>
+      </figure>
+    </div>
+
+    <div class="notes">
+      <div>
+        <b>01</b>
+        <h3>详情按三段排</h3>
+        <p>车辆身份（车牌、公司、司机、电话）→ 累计数据（里程、耗电、换电次数、减碳）→ 当前电池（ID、电量、换电时间、换电站）。从「是谁」读到「现在什么状态」，顺序和调度员的问法一致。</p>
+      </div>
+      <div>
+        <b>02</b>
+        <h3>轨迹是一段时间，不是一张图</h3>
+        <p>日期选择加播放、暂停、倍速（32X），配合起点、终点与途经点标注。判断「是不是绕路」靠的是回放，而不是一条静态折线。</p>
+      </div>
+      <div>
+        <b>03</b>
+        <h3>弹层压地图，不换地图</h3>
+        <p>背景地图保持可见，关掉弹层回到同一视野，避免「看完一辆车就丢了全局」——这是大屏上做详情最容易犯的错。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 电池监测 -->
+  <section class="ch" id="battery">
+    <header class="ch-head">
+      <div>
+        <span class="ch-kick">资产级 · 07 / Battery</span>
+        <h2>电池监测</h2>
+        <p class="note">电池是这套系统里最贵的流动资产。这一屏按「在站」与「在车」两条线并排，同一块电池在两侧都能被找到。</p>
+      </div>
+      <b class="ch-no">12</b>
+    </header>
+
+    <div class="pair">
+      <figure>
+        <button class="shot-btn" type="button" data-full="./assets/energy/battery.webp" aria-label="放大查看电池监测">
+          <img src="./assets/energy/battery.webp" width="1920" height="1080" alt="电池监测界面：左侧在站电池按站点分组（山阴站、韩家楼站）列出仓位与电池 ID、SOC、状态；中央为山西地图与站点、车辆标注；右侧车辆电池按车队分组列出电池与电量" decoding="async">
+        </button>
+        <figcaption>电池监测 · 左在站、右在车</figcaption>
+      </figure>
+      <figure>
+        <button class="shot-btn" type="button" data-full="./assets/energy/battery-detail.webp" aria-label="放大查看电池信息弹层">
+          <img src="./assets/energy/battery-detail.webp" width="1920" height="1080" alt="电池信息弹层：列出电池 ID、电池电量、所在站点、电池位置与数据更新时间，底部提供电池详情与电池轨迹两个入口" decoding="async">
+        </button>
+        <figcaption>电池信息弹层 · 一次点击到追溯</figcaption>
+      </figure>
+    </div>
+
+    <div class="notes">
+      <div>
+        <b>01</b>
+        <h3>两种归属，同一套卡片</h3>
+        <p>左边按站点分组（山阴站、韩家楼站），右边按车队分组（忻州五寨、朔州）。分组维度不同，卡片字段与颜色完全一致，学一次就够。</p>
+      </div>
+      <div>
+        <b>02</b>
+        <h3>只写状态，不写推测</h3>
+        <p>卡片上只有 SOC 环与「充电 / 充满 / 不可换」三个状态词，不臆测剩余寿命，也不把健康度混进状态里。</p>
+      </div>
+      <div>
+        <b>03</b>
+        <h3>从列表到追溯一次点击</h3>
+        <p>点任意电池弹出电池信息：ID、电量、所在站点、位置、更新时间，底部给「电池详情 / 电池轨迹」两个去路，不用回上一级重找。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 电池仓 -->
+  <section class="ch" id="batterybox">
+    <header class="ch-head">
+      <div>
+        <span class="ch-kick">资产级 · 08 / Battery Box</span>
+        <h2>电池仓与电池详情</h2>
+        <p class="note">到单块电池这一级，界面只回答三件事：这块箱还能不能用、此刻电压电流是多少、它出过什么故障。</p>
+      </div>
+      <b class="ch-no">13</b>
+    </header>
+
+    <figure class="shot">
+      <button class="shot-btn" type="button" data-full="./assets/energy/batterybox.webp" aria-label="放大查看电池仓界面">
+        <img src="./assets/energy/batterybox.webp" width="1920" height="1080" alt="电池仓界面：左上为电池箱健康情况（当前 SOC、额定容量、换电次数、插枪充电次数、累计静置时长）与近七次 SOC 柱状图；中央为电池箱三维线框模型；右侧为实时电压电流双仪表与 24 小时电压电流趋势；底部为七日换电充电统计、电池详细信息与故障信息列表" decoding="async">
+      </button>
+      <figcaption>电池仓 · 健康结论 + 三维箱体 + 实时电压电流 + 故障清单</figcaption>
+    </figure>
+
+    <div class="notes">
+      <div>
+        <b>01</b>
+        <h3>先给结论，再给细节</h3>
+        <p>左上角是当前 SOC 与额定容量、换电次数、插枪次数并排，「这块箱还能不能用」在第一屏就有答案，不用翻三页曲线再判断。</p>
+      </div>
+      <div>
+        <b>02</b>
+        <h3>此刻值与过程值成对出现</h3>
+        <p>右侧双仪表给实时电压 680.4V 与电流 338.8A，下方给 24 小时电压电流趋势。同一块电池的「现在」和「刚才」放在一起看，才判断得出是否异常。</p>
+      </div>
+      <div>
+        <b>03</b>
+        <h3>故障用中文描述，不用错误码</h3>
+        <p>电芯温度过高、单体电压过压、电池一致性差、SOC 过高——运维看得懂才修得快。错误码留给协议文档，不放在首屏。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14 维修工单 -->
+  <section class="ch" id="tickets">
+    <header class="ch-head">
+      <div>
+        <span class="ch-kick">运维后台 · 09 / Maintenance</span>
+        <h2>维修工单</h2>
+        <p class="note">整套系统里唯一的浅色界面。维修是「坐下来填表」的活，不是「盯着看」的活，所以从深色大屏切到白底高密度表格。</p>
+      </div>
+      <b class="ch-no">14</b>
+    </header>
+
+    <figure class="shot">
+      <button class="shot-btn" type="button" data-full="./assets/energy/tickets.webp" aria-label="放大查看维修工单界面">
+        <img src="./assets/energy/tickets.webp" width="1920" height="1080" alt="维修工单界面：深蓝色左侧导航含基础管理、维修管理、运维管理、业务配置与系统管理；顶部为工单号、工单描述、设备、部门、优先级筛选与创建工单、批量删除、导出；表格列为工单号、工单描述、关联问题、设备、部门、状态、工单类型、计划开始、计划结束、负责人、处理人、优先级与操作" decoding="async">
+      </button>
+      <figcaption>维修工单 · 深色侧栏 + 白底筛选与工单表</figcaption>
+    </figure>
+
+    <div class="notes">
+      <div>
+        <b>01</b>
+        <h3>深色侧栏接住上一屏</h3>
+        <p>侧栏沿用大屏的深蓝，进入内容区才切白底。从站控切到工单时视觉不断裂，但填表时眼睛不累。</p>
+      </div>
+      <div>
+        <b>02</b>
+        <h3>筛选条按现场口径排</h3>
+        <p>工单号、工单描述、设备、部门、优先级五项横排，加创建工单、批量删除、导出三个动作。设备一栏可选「轨道机器人」这类实体，与前面的站、仓、电池同名。</p>
+      </div>
+      <div>
+        <b>03</b>
+        <h3>状态与优先级分两列</h3>
+        <p>状态给待关闭、待验收、待处理、上报，优先级另给紧急与一般。一行之内就能完成「看状态—派活—关单」，不必点进详情再返回。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 收尾 -->
+  <section class="closing">
+    <h2>把一张网、一座站、一块电池，放进同一套坐标</h2>
+    <p>这个项目做的不是三个界面，而是一套前后一致的回答结构：总部的问题在网络级被回答，值守的问题在仓位卡上被回答，运维的问题在电池 ID 下被回答。深色大屏与浅色后台不是两种风格，而是同一条运营链路的两种工作姿势；三级信息也不是三套系统，而是同一份数据的三种缩放。</p>
+    <div class="closing-links">
+      <a href="./projects.html#energy">← 返回全部项目</a>
+      <a href="#top">回到顶部 ↑</a>
+    </div>
+  </section>
+
+</main>
+
+<nav class="case-tools" aria-label="项目浏览">
+  <a class="case-tool" href="./projects.html#energy" aria-label="返回项目">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 5.5 4 12l6.5 6.5"/><path d="M4 12h16"/></svg>
+    <span class="case-tool-tip" aria-hidden="true">返回项目</span>
+  </a>
+  <button class="case-tool" type="button" data-case-zoom aria-label="放大查看" aria-pressed="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20.5 20.5"/><path d="M10.5 7.5v6M7.5 10.5h6"/></svg>
+    <span class="case-tool-tip" aria-hidden="true">放大查看</span>
+  </button>
+  <a class="case-tool" href="#top" aria-label="回到顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19.5V4.5"/><path d="M5.5 11 12 4.5 18.5 11"/></svg>
+    <span class="case-tool-tip" aria-hidden="true">回到顶部</span>
+  </a>
+</nav>
+
+<dialog class="lightbox" id="shot-lightbox" aria-label="设计稿大图">
+  <button class="lightbox-close" type="button" aria-label="关闭">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+  <img alt="">
+</dialog>
+
+<script>
+(function () {
+  var zoomBtn = document.querySelector("[data-case-zoom]");
+  if (zoomBtn) {
+    zoomBtn.addEventListener("click", function () {
+      var on = document.body.classList.toggle("is-zoomed");
+      zoomBtn.setAttribute("aria-pressed", on ? "true" : "false");
+      if (on) window.scrollTo({ left: 0, top: window.scrollY });
+    });
+  }
+
+  var dialog = document.getElementById("shot-lightbox");
+  var dialogImg = dialog ? dialog.querySelector("img") : null;
+  var closeBtn = dialog ? dialog.querySelector(".lightbox-close") : null;
+
+  document.querySelectorAll(".shot-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      if (!dialog || !dialogImg) return;
+      dialogImg.src = btn.getAttribute("data-full");
+      dialogImg.alt = btn.querySelector("img") ? btn.querySelector("img").alt : "";
+      if (typeof dialog.showModal === "function") dialog.showModal();
+    });
+  });
+
+  if (closeBtn && dialog) {
+    closeBtn.addEventListener("click", function () { dialog.close(); });
+    dialog.addEventListener("click", function (e) {
+      if (e.target === dialog) dialog.close();
+    });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,334 @@
+/* 重卡充换电网络运营平台 · 案例页专有样式
+   基础版式（章节 / 字阶 / 要点 / 工具栏）来自 robot-case.css */
+
+:root {
+  --e-deep: #061026;
+  --e-panel: #071430;
+  --e-line: #0b1f3b;
+  --e-blue: #1670df;
+  --e-cyan: #58e4ff;
+  --e-warn: #ffad2d;
+}
+
+/* ---------- 首屏 ---------- */
+
+.ehero {
+  padding: 88px 8% 84px;
+  background: #0c0f13;
+  color: #fff;
+  border-bottom: 1px solid #1a1e24;
+}
+
+.ehero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  gap: 72px;
+  align-items: center;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.ehero-kick {
+  display: block;
+  margin-bottom: 26px;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: #7f8b99;
+}
+
+.ehero-copy h1 {
+  margin: 0 0 26px;
+  font-size: 44px;
+  line-height: 1.26;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.ehero-copy h1 span {
+  display: block;
+  color: #8d99a6;
+}
+
+.ehero-copy p {
+  margin: 0 0 34px;
+  max-width: 46em;
+  font-size: 15px;
+  line-height: 1.95;
+  color: #aeb8c4;
+}
+
+.ehero-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 34px;
+  padding-top: 26px;
+  border-top: 1px solid #22272e;
+}
+
+.ehero-facts span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  font-size: 12px;
+  color: #7f8b99;
+}
+
+.ehero-facts b {
+  font-size: 19px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.ehero-card {
+  margin: 0;
+  position: relative;
+}
+
+.ehero-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.8);
+}
+
+.ehero-card figcaption {
+  margin-top: 16px;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: #6c7784;
+}
+
+/* ---------- 双图 / 三图 ---------- */
+
+.pair,
+.trio {
+  display: grid;
+  gap: 18px;
+  margin: 0;
+}
+
+.pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.trio {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.pair figure,
+.trio figure {
+  margin: 0;
+}
+
+.pair img,
+.trio img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.pair figcaption,
+.trio figcaption {
+  margin-top: 12px;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--ink-4);
+}
+
+/* 四类使用群体 */
+
+.roles.is-four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.roles.is-four article {
+  padding: 30px 26px 32px;
+}
+
+.roles.is-four h3 {
+  font-size: 18px;
+}
+
+.roles.is-four dd {
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* ---------- 换电五步 ---------- */
+
+.flow {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  align-items: center;
+  gap: 0;
+  margin: 0 0 40px;
+  padding: 26px 30px;
+  background: var(--paper-2);
+  border: 1px solid var(--line-2);
+}
+
+.flow-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.flow-step i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 11px;
+  font-style: normal;
+  color: var(--ink-3);
+  background: #fff;
+  border: 1px solid var(--line-2);
+}
+
+.flow-step b {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.flow-step.is-active i {
+  color: #fff;
+  background: var(--e-blue);
+  border-color: var(--e-blue);
+}
+
+.flow-step.is-active b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.flow-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #c9ccd2;
+}
+
+.flow-arrow svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ---------- 两条路径对比（跟随/自建） ---------- */
+
+.split-note {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 44px;
+  background: var(--line-2);
+  border: 1px solid var(--line-2);
+}
+
+.split-note > div {
+  padding: 30px 32px 34px;
+  background: #fff;
+}
+
+.split-note b {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--ink-4);
+  font-weight: 400;
+}
+
+.split-note h3 {
+  margin: 0 0 12px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.split-note p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--ink-3);
+}
+
+@media (max-width: 1024px) {
+  .ehero-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+  }
+
+  .ehero-copy h1 {
+    font-size: 34px;
+  }
+
+  .trio {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .roles.is-four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .flow {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    row-gap: 16px;
+    padding: 22px;
+  }
+
+  .flow-arrow {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .ehero {
+    padding: 56px 6% 52px;
+  }
+
+  .ehero-copy h1 {
+    font-size: 27px;
+  }
+
+  .ehero-copy p {
+    font-size: 14px;
+  }
+
+  .ehero-facts {
+    gap: 12px 22px;
+  }
+
+  .pair,
+  .trio,
+  .split-note,
+  .roles.is-four {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .flow {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 12px;
+  }
+}
+
+/* ---------- 色板边界修正 ---------- */
+
+.spec-block.is-deep .swatches i {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.spec-block.is-deep .swatches em {
+  color: #8b96a3;
+}
+
+.spec-block:not(.is-deep) .swatches i {
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
