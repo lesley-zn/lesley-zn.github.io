@@ -131,3 +131,68 @@
     gap: 16px;
   }
 }
+
+/* ============================================================
+   双图 / 三图（复用 energy 的做法，补到 train 自己这里）
+   三图统一 16:9 裁切，避免高度不齐把网格顶歪
+   ============================================================ */
+
+.pair,
+.trio {
+  display: grid;
+  gap: 18px;
+  margin: 0 0 34px;
+}
+
+.pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.trio {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.pair figure,
+.trio figure {
+  margin: 0;
+}
+
+.pair img,
+.trio img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px var(--line);
+  background: #eef1f6;
+}
+
+.pair figcaption,
+.trio figcaption {
+  margin-top: 11px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--ink-4);
+}
+
+.pair figcaption b,
+.trio figcaption b {
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+@media (max-width: 900px) {
+  .trio {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .pair,
+  .trio {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+}

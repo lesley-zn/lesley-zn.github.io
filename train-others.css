@@ -7,7 +7,7 @@
 .wall {
   position: relative;
   margin: 12px -8% 0;
-  padding: 64px 0 72px;
+  padding: 84px 0 92px;
   background:
     radial-gradient(900px 420px at 18% 0%, rgba(38, 138, 255, 0.06), transparent 70%),
     #f1f3f7;
@@ -16,11 +16,11 @@
 
 .wall-inner {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 18px 16px;
-  width: 118%;
-  margin-left: -9%;
-  transform: rotate(-4.5deg);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 26px 14px;
+  width: 110%;
+  margin-left: -5%;
+  transform: rotate(-3deg);
   transform-origin: 50% 50%;
 }
 
@@ -37,13 +37,14 @@
   transition: transform 0.28s ease, box-shadow 0.28s ease;
 }
 
-.wall-item:nth-child(5n + 2),
-.wall-item:nth-child(5n + 4) {
-  transform: translateY(40px);
+.wall-item:nth-child(6n + 2),
+.wall-item:nth-child(6n + 4) {
+  transform: translateY(38px);
 }
 
-.wall-item:nth-child(5n + 3) {
-  transform: translateY(-22px);
+.wall-item:nth-child(6n + 3),
+.wall-item:nth-child(6n + 6) {
+  transform: translateY(-20px);
 }
 
 .wall-item:hover {
@@ -54,9 +55,9 @@
     0 30px 60px -22px rgba(16, 47, 79, 0.38);
 }
 
-.wall-item:nth-child(5n + 2):hover,
-.wall-item:nth-child(5n + 4):hover {
-  transform: translateY(30px);
+.wall-item:nth-child(6n + 2):hover,
+.wall-item:nth-child(6n + 4):hover {
+  transform: translateY(28px);
 }
 
 .wall-item button {
@@ -120,9 +121,9 @@
 
 @media (max-width: 1180px) {
   .wall-inner {
-    width: 112%;
-    margin-left: -6%;
-    gap: 18px 16px;
+    width: 108%;
+    margin-left: -4%;
+    gap: 20px 14px;
   }
 }
 
@@ -140,15 +141,16 @@
     gap: 16px 14px;
   }
 
-  .wall-item:nth-child(5n + 2),
-  .wall-item:nth-child(5n + 3),
-  .wall-item:nth-child(5n + 4) {
+  .wall-item:nth-child(6n + 2),
+  .wall-item:nth-child(6n + 3),
+  .wall-item:nth-child(6n + 4),
+  .wall-item:nth-child(6n + 6) {
     transform: none;
   }
 
   .wall-item:hover,
-  .wall-item:nth-child(5n + 2):hover,
-  .wall-item:nth-child(5n + 4):hover {
+  .wall-item:nth-child(6n + 2):hover,
+  .wall-item:nth-child(6n + 4):hover {
     transform: none;
   }
 

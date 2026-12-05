@@ -7,9 +7,9 @@
 <title>火车智能装车及数字孪生系统 · 朱宁作品集</title>
 <link rel="icon" href="https://lesley-zn.github.io/personal-portfolio/assets/ui/cursor-black.svg">
 <link rel="stylesheet" href="./robot-case.css?v=2026120514">
-<link rel="stylesheet" href="./train-case.css?v=2026120517">
+<link rel="stylesheet" href="./train-case.css?v=2026120520">
 <link rel="stylesheet" href="./case-visual.css?v=2026120518">
-<link rel="stylesheet" href="./train-others.css?v=2026120519">
+<link rel="stylesheet" href="./train-others.css?v=2026120520">
 </head>
 <body id="top">
 <main class="story">
@@ -28,7 +28,7 @@
       <div><b>项目类型</b><p>工业 B 端 · 铁路装车<br>可视化大屏 + 数字孪生 + 后台</p></div>
       <div><b>工作内容</b><p>需求梳理 / 流程设计<br>界面设计 / 可视化与孪生呈现</p></div>
       <div><b>项目阶段</b><p>设计阶段<br>界面稿与视觉规范已产出</p></div>
-      <div><b>界面范围</b><p>2 套大屏 + 1 个门户<br>5 个管理页面 + 孪生演示</p></div>
+      <div><b>界面范围</b><p>2 套大屏 + 1 个门户<br>20 余个后台页面 + 孪生演示</p></div>
     </div>
   </section>
 
@@ -233,7 +233,7 @@
       <div>
         <span class="ch-kick">Product Structure</span>
         <h2>产品结构</h2>
-        <p class="note">四端一体：门户分发入口，两套大屏分别承接全局与现场，后台承接计划、报警与设备。同一批对象在四端之间保持同一套叫法。</p>
+        <p class="note">四端一体：门户分发入口，两套大屏分别承接全局与现场，后台承接计划、报警、设备与记录。同一批对象在四端之间保持同一套叫法——煤仓、车次、车厢、设备编号，在哪一页都叫同一个名字。</p>
       </div>
       <b class="ch-no">04</b>
     </header>
@@ -245,7 +245,7 @@
         <ul>
           <li><span>01</span>系统登录</li>
           <li><span>02</span>系统门户：驾驶舱 / 装车系统 / 后台 / 视频监控</li>
-          <li><span>03</span>生产大屏：今日概况、站场三维、今日计划、效率与质量</li>
+          <li><span>03</span>生产大屏：有作业 / 无作业两态，今日概况与站场三维</li>
           <li><span>04</span>智能驾驶舱：当前车厢点云、装载进度、设备状态与实时告警</li>
         </ul>
       </article>
@@ -255,9 +255,11 @@
         <ul>
           <li><span>01</span>煤仓列表：仓位可视化与容量状态</li>
           <li><span>02</span>装车计划：计划、车次、流向、煤种与节数</li>
-          <li><span>03</span>报警统计：趋势、等级构成与 Top 分类</li>
-          <li><span>04</span>设备台账：编码、安装位置与维保周期</li>
-          <li><span>05</span>装车记录 / 生产报表 / 摄像头管理</li>
+          <li><span>03</span>报警：实时 / 历史 / 统计 / 规则配置</li>
+          <li><span>04</span>设备台账：编码、安装维保与运行分析</li>
+          <li><span>05</span>装车记录：逐节明细、生产报表与偏载模型</li>
+          <li><span>06</span>视频与识别：视频监控、区域管理、车号识别</li>
+          <li><span>07</span>基础资料：流向列表、车型列表、空车留底</li>
         </ul>
       </article>
     </div>
@@ -451,23 +453,31 @@
       <div>
         <span class="ch-kick">可视化大屏 · 03 / Visualization</span>
         <h2>生产大屏</h2>
-        <p class="note">挂在生产区的大屏，读它的人隔着几米、站着看。它只回答三件事：今天装了多少、现在装到哪、有没有要处理的异常。</p>
+        <p class="note">挂在生产区的大屏，读它的人隔着几米、站着看。它只回答三件事：今天装了多少、现在装到哪、有没有要处理的异常。屏幕有两种状态：正在装车时看过程，没有作业时看计划。</p>
       </div>
       <b class="ch-no">08</b>
     </header>
 
-    <figure class="shot">
-      <button class="shot-btn" type="button" data-full="./assets/train/dashboard-original.webp" aria-label="放大查看生产大屏界面">
-        <img src="./assets/train/dashboard-original.webp" width="1920" height="1080" alt="火车智能装车系统生产大屏：左侧今日装车概况含装车量、列数、节数、平均效率、年累计与安全生产，中央为筒仓与列车三维站场，底部为今日计划与车厢装载概览，右侧为装车效率、装车质量与异常事件明细" decoding="async">
-      </button>
-      <figcaption>生产大屏 · 今日概况、站场三维、今日计划、效率与质量、异常明细</figcaption>
-    </figure>
+    <div class="pair">
+      <figure>
+        <button class="shot-btn" type="button" data-full="./assets/train/screen-dash-busy.webp" aria-label="放大查看有作业时的生产大屏">
+          <img src="./assets/train/screen-dash-busy.webp" width="1920" height="1080" alt="生产大屏有作业态：左侧今日装车概况含装车量、装车列数、装车节数、平均装车效率、年度累计与安全生产，中央为筒仓、皮带廊、装车站与列车的三维站场，底部为当前车次车厢装载矩阵，右侧为装车效率、装车质量与异常事件明细" decoding="async">
+        </button>
+        <figcaption><b>有作业</b>中央站场随装车推进，底部车厢矩阵逐节点亮，右栏滚动异常明细。</figcaption>
+      </figure>
+      <figure>
+        <button class="shot-btn" type="button" data-full="./assets/train/screen-dash-idle.webp" aria-label="放大查看无作业时的生产大屏">
+          <img src="./assets/train/screen-dash-idle.webp" width="1920" height="1080" alt="生产大屏无作业态：中央为停靠在装车站下的空车，底部左侧换成今日计划列表，列出计划编号、描述、车次、总节数、总吨位、客户、计划起止时间与状态" decoding="async">
+        </button>
+        <figcaption><b>无作业</b>没有正在装的车，底部让位给今日计划，屏幕上仍能看出"下一列什么时候来"。</figcaption>
+      </figure>
+    </div>
 
     <div class="notes">
       <div>
         <b>01</b>
         <h3>左侧给累计，右侧给趋势</h3>
-        <p>左栏六块指标从「今日装车量」到「安全生产天数」，按从短期到长期排列；右栏放近七日效率、偏载率与异常明细，回答「和前几天比怎么样」。</p>
+        <p>左栏六块指标从「今日装车量」到「安全生产天数」，按短期到长期排列；右栏放近七日效率、偏载率与异常明细，回答「和前几天比怎么样」。</p>
       </div>
       <div>
         <b>02</b>
@@ -476,8 +486,8 @@
       </div>
       <div>
         <b>03</b>
-        <h3>车厢条放在下沿</h3>
-        <p>底部一行按 1—70 节排开，已装、当前、未装与不合格用底色区分，配合今日计划的当前车次与进度，一列车的完成度可以一眼扫完。</p>
+        <h3>底部随状态换内容</h3>
+        <p>装车时底部是 1—70 节的车厢矩阵，已装、当前、未装与不合格用底色区分；停歇时换成今日计划表。同一块位置，回答「这一列装到哪」和「下一列是谁」。</p>
       </div>
     </div>
   </section>
@@ -493,12 +503,20 @@
       <b class="ch-no">09</b>
     </header>
 
-    <figure class="shot">
-      <button class="shot-btn" type="button" data-full="./assets/train/cockpit.webp" aria-label="放大查看智能驾驶舱界面">
-        <img src="./assets/train/cockpit.webp" width="1920" height="1080" alt="智能驾驶舱界面：左侧今日装车计划、完成进度环形图与平均装车效率，中央为当前车厢实时点云与下一节空车、上一节重车点云，右侧设备运行状态与实时告警，底部为装车质量控制车厢条" decoding="async">
-      </button>
-      <figcaption>智能驾驶舱 · 当前车厢点云、装载进度、设备状态、实时告警、车厢质量</figcaption>
-    </figure>
+    <div class="pair">
+      <figure>
+        <button class="shot-btn" type="button" data-full="./assets/train/screen-cockpit-busy.webp" aria-label="放大查看有装车任务时的智能驾驶舱">
+          <img src="./assets/train/screen-cockpit-busy.webp" width="1920" height="1080" alt="智能驾驶舱有任务态：左侧今日装车计划、完成进度环形图与平均装车效率，中央为当前车厢实时点云，下方为下一节空车与上一节重车点云，右侧设备运行状态与实时告警，底部为车厢质量监控条" decoding="async">
+        </button>
+        <figcaption><b>装车中</b>当前车厢点云居中，下一节空车、上一节重车并列下方，装满程度可以直接比。</figcaption>
+      </figure>
+      <figure>
+        <button class="shot-btn" type="button" data-full="./assets/train/screen-cockpit-idle.webp" aria-label="放大查看无装车任务时的智能驾驶舱">
+          <img src="./assets/train/screen-cockpit-idle.webp" width="1920" height="1080" alt="智能驾驶舱无任务态：中央车厢静态展示，底部车厢质量监控为虚线车位并提示暂无装车计划，装车速度显示为空" decoding="async">
+        </button>
+        <figcaption><b>无任务</b>底部车厢条退成虚线车位，明确写着「暂无装车计划」，不留一排空色块让人猜。</figcaption>
+      </figure>
+    </div>
 
     <div class="notes">
       <div>
@@ -568,11 +586,32 @@
     </header>
 
     <figure class="shot">
-      <button class="shot-btn" type="button" data-full="./assets/train/plan.webp" aria-label="放大查看装车计划界面">
-        <img src="./assets/train/plan.webp" width="1920" height="1080" alt="装车计划后台页面：顶部三张指标卡为未完成计划、执行中计划、今日完成率，中部为计划编号、车次号、状态、流向与计划时间筛选，下方为计划表格含计划编号、车次号、流向、总节数、重量、装车模式、煤种与状态" decoding="async">
+      <button class="shot-btn" type="button" data-full="./assets/train/screen-plan.webp" aria-label="放大查看装车计划列表">
+        <img src="./assets/train/screen-plan.webp" width="1920" height="1080" alt="装车计划后台页面：顶部指标卡、筛选条含站内编码、车次号、流向、状态与计划起止时间，下方计划列表含站内编码、描述、车次、统计日期、状态、总节数、标重、净重、煤种、客户与计划时间" decoding="async">
       </button>
-      <figcaption>装车计划 · 计划状态指标、条件筛选、计划列表与行内操作</figcaption>
+      <figcaption>装车计划 · 状态指标、条件筛选、计划列表与行内操作</figcaption>
     </figure>
+
+    <div class="trio">
+      <figure>
+        <button class="shot-btn" type="button" data-full="./assets/train/wall-plan-add.webp" aria-label="放大查看新增装车计划">
+          <img src="./assets/train/wall-plan-add.webp" width="1920" height="1080" alt="新增装车计划表单：车次、流向、煤种、总节数、计划开始与结束时间等字段" loading="lazy" decoding="async">
+        </button>
+        <figcaption>新增 · 车次与流向一填，节数与煤种跟着带出</figcaption>
+      </figure>
+      <figure>
+        <button class="shot-btn" type="button" data-full="./assets/train/screen-plan-detail.webp" aria-label="放大查看装车计划详情">
+          <img src="./assets/train/screen-plan-detail.webp" width="1920" height="1080" alt="装车计划详情：计划基本信息、车次与流向、节数与吨位、计划时间与执行状态" loading="lazy" decoding="async">
+        </button>
+        <figcaption>详情 · 计划单据化，一条计划能直接打印交接</figcaption>
+      </figure>
+      <figure>
+        <button class="shot-btn" type="button" data-full="./assets/train/screen-plan-cancel.webp" aria-label="放大查看取消装车计划">
+          <img src="./assets/train/screen-plan-cancel.webp" width="1920" height="1080" alt="取消装车计划弹窗：取消原因填写与二次确认" loading="lazy" decoding="async">
+        </button>
+        <figcaption>取消 · 计划作废要写原因，避免执行中凭空消失</figcaption>
+      </figure>
+    </div>
 
     <div class="notes">
       <div>
@@ -583,69 +622,112 @@
       <div>
         <b>02</b>
         <h3>筛选对应真实检索习惯</h3>
-        <p>计划编号、车次号、状态、流向是第一排，计划开始与结束时间成对放在第二排；「展开更多」收纳低频条件，常用字段不被折叠。</p>
+        <p>站内编码、车次号、流向、状态是第一排，计划开始与结束时间成对放在第二排；「展开更多」收纳低频条件，常用字段不被折叠。</p>
       </div>
       <div>
         <b>03</b>
         <h3>列即作业要素</h3>
-        <p>流向、总节数、重量、装车模式（单装/双装）、煤种、状态与起止时间，正好是一次装车需要交接的信息，不需要再点开详情补全。</p>
+        <p>流向、总节数、标重净重、煤种、客户与计划时间，正好是一次装车需要交接的信息；新增、详情、取消三个动作都有独立单据，不做成同一个小弹窗。</p>
       </div>
     </div>
   </section>
 
-  <!-- 12 后台 · 报警统计 -->
+  <!-- 12 后台 · 报警 -->
   <section class="ch" id="alarms">
     <header class="ch-head">
       <div>
         <span class="ch-kick">管理后台 · 03 / Management</span>
-        <h2>报警统计</h2>
-        <p class="note">异常不能只留一条流水。这一页要回答的是：最近多了还是少了、集中在哪一类、落到哪个对象上。</p>
+        <h2>报警：统计、实时与历史</h2>
+        <p class="note">异常不能只留一条流水。这个模块分三层：实时报警回答「现在有没有事」，报警历史回答「这件事发生过几次」，报警统计回答「最近是多了还是少了」。</p>
       </div>
       <b class="ch-no">12</b>
     </header>
 
     <figure class="shot">
-      <button class="shot-btn" type="button" data-full="./assets/train/alarms.webp" aria-label="放大查看报警统计界面">
-        <img src="./assets/train/alarms.webp" width="1920" height="1080" alt="报警统计后台页面：顶部为今日、近7天、近30天与装车记录筛选，三张指标卡为报警总数、日报警、严重报警，中部为报警趋势折线、等级构成环形图、Top报警分类与报警类型，底部为报警明细表格" decoding="async">
+      <button class="shot-btn" type="button" data-full="./assets/train/screen-alarm-stat.webp" aria-label="放大查看报警统计">
+        <img src="./assets/train/screen-alarm-stat.webp" width="1920" height="1080" alt="报警统计页面：时间口径筛选、报警总数与严重报警指标、报警趋势折线、等级构成、Top 报警分类与报警明细表" decoding="async">
       </button>
-      <figcaption>报警统计 · 时间口径、总量指标、趋势与构成、Top 分类、报警明细</figcaption>
+      <figcaption>报警统计 · 时间口径、总量指标、趋势与构成、Top 分类、明细</figcaption>
     </figure>
+
+    <div class="pair">
+      <figure>
+        <button class="shot-btn" type="button" data-full="./assets/train/screen-alarm-live.webp" aria-label="放大查看实时报警">
+          <img src="./assets/train/screen-alarm-live.webp" width="1920" height="1080" alt="实时报警页面：左侧为按时间倒序的报警流，每条含对象、类型、数值与时间；右侧为今日报警总数与未处理数、今日报警趋势、报警记录表与报警类型分布环形图" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>实时报警</b>左栏报警流按时间倒序，右栏趋势与类型分布同步更新；未处理数单独标红。</figcaption>
+      </figure>
+      <figure>
+        <button class="shot-btn" type="button" data-full="./assets/train/screen-alarm-history.webp" aria-label="放大查看报警历史">
+          <img src="./assets/train/screen-alarm-history.webp" width="1920" height="1080" alt="报警历史页面：筛选项含报警对象、对象分类、报警描述、报警时间、报警类型、报警等级与严重程度，列表含报警描述、对象分类、阈值、当前数值、类型、等级、严重程度" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>报警历史</b>每条记录带阈值与当前值，例如「料位 8.5%，低于下限 10%」，事后复盘中判断依据仍在。</figcaption>
+      </figure>
+    </div>
 
     <div class="notes">
       <div>
         <b>01</b>
         <h3>先定口径再看数</h3>
-        <p>今日 / 近 7 天 / 近 30 天与装车记录并列在页面最上方，切换口径时下方所有图表一起变，避免「这个数是什么时间段」的反复确认。</p>
+        <p>今日 / 近 7 天 / 近 30 天与装车记录并列在最上方，切换口径时下方所有图表一起变，避免「这个数是什么时间段」的反复确认。</p>
       </div>
       <div>
         <b>02</b>
-        <h3>趋势与构成左右对照</h3>
-        <p>左侧折线看报警与告警两条线的时间走势，右侧环形给等级构成与占比，一个回答「什么时候」，一个回答「哪一类」。</p>
+        <h3>三层各管一个问题</h3>
+        <p>实时页管响应，按时间倒序、未处理标红；历史页管复盘，带阈值与当前值；统计页管趋势，只留分类与构成。同一批数据，三种读法。</p>
       </div>
       <div>
         <b>03</b>
-        <h3>从分类走到对象</h3>
-        <p>Top 报警分类先给装车记录、煤仓、空车溜底这类大类，明细表落到具体对象与最近报警时间，看分布与查单条在同一条路径上。</p>
+        <h3>报警挂到对象上</h3>
+        <p>料位报警挂煤仓，偏载挂车厢，设备故障挂设备编号。报警不是一条文本，而是一个对象的状态变化，所以三个页面都能沿着对象点回去。</p>
       </div>
     </div>
   </section>
 
-  <!-- 13 后台 · 设备台账 -->
+  <!-- 13 后台 · 设备 -->
   <section class="ch" id="equipment">
     <header class="ch-head">
       <div>
         <span class="ch-kick">管理后台 · 04 / Management</span>
-        <h2>设备台账</h2>
-        <p class="note">报警的终点是设备。台账按「大类—子类」两级归档，每台设备带编码、安装位置与维保周期，维护人员从任一入口进来都能定位到同一台。</p>
+        <h2>设备台账与运行分析</h2>
+        <p class="note">报警的终点是设备。台账按「大类—子类」两级归档，每台设备带编码、安装位置与维保周期；再往上一层，用可用率、MTBF、MTTR 回答「这套设备到底稳不稳」。</p>
       </div>
       <b class="ch-no">13</b>
     </header>
 
     <figure class="shot">
-      <button class="shot-btn" type="button" data-full="./assets/train/equipment.webp" aria-label="放大查看设备台账界面">
-        <img src="./assets/train/equipment.webp" width="1920" height="1080" alt="设备台账后台页面：顶部筛选含设备编码、设备名称、设备大类、设备子类、型号与厂家，下方设备列表含设备编码、名称、大类、子类、规格型号、厂家、安装位置、安装日期、启用与维保周期" decoding="async">
+      <button class="shot-btn" type="button" data-full="./assets/train/screen-equip.webp" aria-label="放大查看设备台账列表">
+        <img src="./assets/train/screen-equip.webp" width="1920" height="1080" alt="设备台账页面：筛选含设备编码、名称、大类、子类、型号与厂家，列表含设备编码、名称、大类、子类、规格型号、厂家、安装位置、安装日期、启用状态与维保周期" decoding="async">
       </button>
       <figcaption>设备台账 · 两级分类筛选、台账列表、新增与导出</figcaption>
+    </figure>
+
+    <div class="trio">
+      <figure>
+        <button class="shot-btn" type="button" data-full="./assets/train/screen-equip-basic.webp" aria-label="放大查看设备详情基本信息">
+          <img src="./assets/train/screen-equip-basic.webp" width="1920" height="1078" alt="设备详情基本信息页：设备编码、名称、大类子类、型号、厂家、安装位置与状态" loading="lazy" decoding="async">
+        </button>
+        <figcaption>基本信息 · 编码、分类、型号与安装位置</figcaption>
+      </figure>
+      <figure>
+        <button class="shot-btn" type="button" data-full="./assets/train/screen-equip-maint.webp" aria-label="放大查看设备详情安装维保">
+          <img src="./assets/train/screen-equip-maint.webp" width="1920" height="1078" alt="设备详情安装维保页：安装日期、安装位置、维保周期、上次与下次维保时间" loading="lazy" decoding="async">
+        </button>
+        <figcaption>安装维保 · 安装信息与维保周期分开记</figcaption>
+      </figure>
+      <figure>
+        <button class="shot-btn" type="button" data-full="./assets/train/screen-equip-param.webp" aria-label="放大查看设备详情技术参数">
+          <img src="./assets/train/screen-equip-param.webp" width="1920" height="1078" alt="设备详情技术参数页：额定功率、量程、精度等技术参数表" loading="lazy" decoding="async">
+        </button>
+        <figcaption>技术参数 · 同一个 Tab 里对齐同型号设备</figcaption>
+      </figure>
+    </div>
+
+    <figure class="shot">
+      <button class="shot-btn" type="button" data-full="./assets/train/screen-equip-analysis.webp" aria-label="放大查看设备运行状态分析">
+        <img src="./assets/train/screen-equip-analysis.webp" width="1920" height="1080" alt="设备运行状态分析页面：综合设备可用率 94.2%、本月累计故障 28 次、MTBF 142 小时、MTTR 1.8 小时，下方为月度故障趋势、故障易发设备 TOP5、核心设备可靠性雷达与故障原因分类占比" loading="lazy" decoding="async">
+      </button>
+      <figcaption>设备运行状态分析 · 可用率、MTBF、MTTR、故障趋势、易发设备与原因构成</figcaption>
     </figure>
 
     <div class="notes">
@@ -657,17 +739,69 @@
       <div>
         <b>02</b>
         <h3>安装位置写成现场语言</h3>
-        <p>「1#装车站东侧立杆 6m」这样的写法直接对应站场位置，维护人员按这句话就能走到设备跟前，不需要额外查图纸。</p>
+        <p>「1#装车站东侧立杆 6m」直接对应站场位置，维护人员按这句话就能走到设备跟前；安装日期、启停用与维保周期同列，台账也是下次维护的依据。</p>
       </div>
       <div>
         <b>03</b>
-        <h3>维保周期是台账字段</h3>
-        <p>安装日期、启停用与维保周期同列展示，台账不只是登记表，也是下一次维护的时间依据。</p>
+        <h3>从台账走到可靠性</h3>
+        <p>台账回答「这台设备在哪」，分析页回答「这条线稳不稳」：可用率、MTBF、MTTR 与故障 TOP5 并列，维修排期看的不是单次故障，而是趋势。</p>
       </div>
     </div>
   </section>
 
-  <!-- 14 数字孪生 -->
+  <!-- 14 后台 · 装车记录与追溯 -->
+  <section class="ch" id="records">
+    <header class="ch-head">
+      <div>
+        <span class="ch-kick">管理后台 · 05 / Management</span>
+        <h2>装车记录与追溯</h2>
+        <p class="note">一次装车结束后，界面要留下能对账的东西：这一列车装了几节、每节净重多少、偏载有没有超限、谁在什么时候装的。记录页就是这条主线的终点，也是下一次争议的起点。</p>
+      </div>
+      <b class="ch-no">14</b>
+    </header>
+
+    <figure class="shot">
+      <button class="shot-btn" type="button" data-full="./assets/train/screen-record.webp" aria-label="放大查看装车记录列表">
+        <img src="./assets/train/screen-record.webp" width="1920" height="1080" alt="装车记录页面：顶部四张指标卡为今日装车列数、今日总装车量、今日装车合格率与今日偏载超限，中部为站内编码、车次、状态、客户与装车时间筛选，下方为装车记录表格含站内编码、车次、统计日期、总节数、标重、净重、煤种、客户与起止时间" decoding="async">
+      </button>
+      <figcaption>装车记录 · 当日指标、条件筛选、按车次归档的记录列表</figcaption>
+    </figure>
+
+    <div class="pair">
+      <figure>
+        <button class="shot-btn" type="button" data-full="./assets/train/screen-record-detail.webp" aria-label="放大查看装车记录详情">
+          <img src="./assets/train/screen-record-detail.webp" width="1920" height="1080" alt="装车记录详情弹窗：上半为基本信息含站内编码、车次、统计日期、总节数、煤种、净重、装车时间、客户、到站与操作员，下半为逐节明细表含车厢号、车型、自重、标重、净重、盈亏、装车时间、工艺段、偏载模型与偏载百分比" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>记录详情</b>一个弹窗看完整车：上半是车次与客户，下半是逐节车厢的净重、盈亏与偏载分。</figcaption>
+      </figure>
+      <figure>
+        <button class="shot-btn" type="button" data-full="./assets/train/screen-record-load.webp" aria-label="放大查看偏载模型详情">
+          <img src="./assets/train/screen-record-load.webp" width="1920" height="1080" alt="偏载模型详情弹窗：车厢基本信息、空车盖图与重车盖图两幅三维示意，以及车长车宽、煤堆高度、堆密度、计算装载体积、左偏右偏、前偏后偏与偏载得分" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>偏载模型</b>空车盖图与重车盖图对比，把「偏了多少」变成一张能看懂的形状。</figcaption>
+      </figure>
+    </div>
+
+    <div class="notes">
+      <div>
+        <b>01</b>
+        <h3>记录挂在车次上，不挂在人上</h3>
+        <p>列表按车次归档：一列车一行，点开是这一列的逐节明细。找记录时先想「哪一列车」，而不是「谁哪天装的」。</p>
+      </div>
+      <div>
+        <b>02</b>
+        <h3>逐节明细才是对账依据</h3>
+        <p>标重、净重、盈亏、偏载百分比按节排开，最后一行给合计。客户的吨位争议落到哪一节，可以直接指出来。</p>
+      </div>
+      <div>
+        <b>03</b>
+        <h3>偏载结论有据可查</h3>
+        <p>偏载不只是一个分数：空车盖图与重车盖图叠在一起，左右前后偏向与计算装载体积同时给出，复核时不用再调原始点云。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 15 数字孪生 -->
   <section class="ch" id="twin">
     <header class="ch-head">
       <div>
@@ -675,7 +809,7 @@
         <h2>数字孪生与动态演示</h2>
         <p class="note">孪生不是为了做得像，而是为了让状态有位置：设备在哪、列车在哪、煤流走到哪一段，一眼能对上现场。</p>
       </div>
-      <b class="ch-no">14</b>
+      <b class="ch-no">15</b>
     </header>
 
     <div class="twin">
@@ -734,71 +868,107 @@
     </a>
   </section>
 
-  <!-- 15 其他界面 -->
+  <!-- 16 其他界面 -->
   <section class="ch" id="others">
     <header class="ch-head">
       <div>
         <span class="ch-kick">Other Screens / 其他界面</span>
         <h2>其他界面</h2>
-        <p class="note">除了上面逐屏展开的八个核心界面，系统里还有一批同源页面：查询、流向、车型、料位、料仓、空车、时间轴与视频。它们共用一套栅格与色板，按现场分工各取一段，这里铺开一次，不重复正文的推导。</p>
+        <p class="note">系统一共两层：一层对着现场，一层对着台账。上面逐屏展开的是主线上的九个界面，剩下这些是主线旁边的页面——基础资料、视频与识别、规则配置、故障处理。它们共用同一套侧栏、筛选条与表格密度，因此放在一起看，不必逐页解释。</p>
       </div>
-      <b class="ch-no">15</b>
+      <b class="ch-no">16</b>
     </header>
 
     <div class="wall">
       <div class="wall-inner">
-        <figure class="wall-item">
-          <button class="shot-btn" type="button" data-full="./assets/train/login.webp" aria-label="放大查看系统登录界面">
-            <img src="./assets/train/login.webp" width="1920" height="1080" alt="系统登录界面" decoding="async">
+<figure class="wall-item">
+          <button class="shot-btn" type="button" data-full="./assets/train/wall-flow.webp" aria-label="放大查看流向列表">
+            <img src="./assets/train/wall-flow.webp" width="1920" height="1080" alt="流向列表：名称、客户全称、分类、发站、到站、优先级、状态、联系人、联系电话、账号与地址" loading="lazy" decoding="async">
           </button>
-          <figcaption><b>系统登录</b><small>SIGN IN</small></figcaption>
+          <figcaption><b>流向列表</b><small>FLOW</small></figcaption>
         </figure>
-        <figure class="wall-item">
-          <button class="shot-btn" type="button" data-full="./assets/train/portal.webp" aria-label="放大查看业务门户界面">
-            <img src="./assets/train/portal.webp" width="1920" height="1080" alt="业务门户界面" decoding="async">
+        
+<figure class="wall-item">
+          <button class="shot-btn" type="button" data-full="./assets/train/wall-flow-add.webp" aria-label="放大查看新增流向">
+            <img src="./assets/train/wall-flow-add.webp" width="1920" height="1080" alt="新增流向弹窗：客户、分类、发站、到站、优先级与联系人信息" loading="lazy" decoding="async">
           </button>
-          <figcaption><b>业务门户</b><small>PORTAL</small></figcaption>
+          <figcaption><b>新增流向</b><small>FLOW · NEW</small></figcaption>
         </figure>
-        <figure class="wall-item">
-          <button class="shot-btn" type="button" data-full="./assets/train/dashboard-original.webp" aria-label="放大查看生产大屏界面">
-            <img src="./assets/train/dashboard-original.webp" width="1920" height="1080" alt="生产大屏界面" decoding="async">
+        
+<figure class="wall-item">
+          <button class="shot-btn" type="button" data-full="./assets/train/wall-vehicle.webp" aria-label="放大查看车型列表">
+            <img src="./assets/train/wall-vehicle.webp" width="1920" height="1080" alt="车型列表：车型编码、车型名称、自重、标重、容积、车厢尺寸与状态" loading="lazy" decoding="async">
           </button>
-          <figcaption><b>生产大屏</b><small>DASHBOARD</small></figcaption>
+          <figcaption><b>车型列表</b><small>VEHICLE</small></figcaption>
         </figure>
-        <figure class="wall-item">
-          <button class="shot-btn" type="button" data-full="./assets/train/cockpit.webp" aria-label="放大查看作业驾驶舱界面">
-            <img src="./assets/train/cockpit.webp" width="1920" height="1080" alt="作业驾驶舱界面" decoding="async">
+        
+<figure class="wall-item">
+          <button class="shot-btn" type="button" data-full="./assets/train/wall-empty-train.webp" aria-label="放大查看空车留底记录">
+            <img src="./assets/train/wall-empty-train.webp" width="1920" height="1080" alt="空车留底记录：车次、车厢号、留底重量、留底时间与处理状态" loading="lazy" decoding="async">
           </button>
-          <figcaption><b>作业驾驶舱</b><small>COCKPIT</small></figcaption>
+          <figcaption><b>空车留底</b><small>EMPTY CAR</small></figcaption>
         </figure>
-        <figure class="wall-item">
-          <button class="shot-btn" type="button" data-full="./assets/train/silos.webp" aria-label="放大查看煤仓列表界面">
-            <img src="./assets/train/silos.webp" width="1920" height="1080" alt="煤仓列表界面" decoding="async">
+        
+<figure class="wall-item">
+          <button class="shot-btn" type="button" data-full="./assets/train/wall-video.webp" aria-label="放大查看视频监控">
+            <img src="./assets/train/wall-video.webp" width="1920" height="1080" alt="视频监控：左侧区域树含配电室与各摄像头，右侧十六宫格视频窗，含离线、加载中、设备故障与未授权状态" loading="lazy" decoding="async">
           </button>
-          <figcaption><b>煤仓列表</b><small>SILO LIST</small></figcaption>
+          <figcaption><b>视频监控</b><small>LIVE VIDEO</small></figcaption>
         </figure>
-        <figure class="wall-item">
-          <button class="shot-btn" type="button" data-full="./assets/train/plan.webp" aria-label="放大查看装车计划界面">
-            <img src="./assets/train/plan.webp" width="1920" height="1080" alt="装车计划界面" decoding="async">
+        
+<figure class="wall-item">
+          <button class="shot-btn" type="button" data-full="./assets/train/wall-video-area.webp" aria-label="放大查看视频区域管理">
+            <img src="./assets/train/wall-video-area.webp" width="1920" height="1080" alt="视频区域管理：区域名称、关联摄像头数量、状态与操作" loading="lazy" decoding="async">
           </button>
-          <figcaption><b>装车计划</b><small>PLAN</small></figcaption>
+          <figcaption><b>视频区域</b><small>VIDEO AREA</small></figcaption>
         </figure>
-        <figure class="wall-item">
-          <button class="shot-btn" type="button" data-full="./assets/train/alarms.webp" aria-label="放大查看报警统计界面">
-            <img src="./assets/train/alarms.webp" width="1920" height="1080" alt="报警统计界面" decoding="async">
+        
+<figure class="wall-item">
+          <button class="shot-btn" type="button" data-full="./assets/train/wall-anpr.webp" aria-label="放大查看 RFID 车号识别">
+            <img src="./assets/train/wall-anpr.webp" width="1920" height="1080" alt="RFID 车号识别：读写器、识别时间、车号与识别结果" loading="lazy" decoding="async">
           </button>
-          <figcaption><b>报警统计</b><small>ALARMS</small></figcaption>
+          <figcaption><b>RFID 识别</b><small>RFID</small></figcaption>
         </figure>
-        <figure class="wall-item">
-          <button class="shot-btn" type="button" data-full="./assets/train/equipment.webp" aria-label="放大查看设备台账界面">
-            <img src="./assets/train/equipment.webp" width="1920" height="1080" alt="设备台账界面" decoding="async">
+        
+<figure class="wall-item">
+          <button class="shot-btn" type="button" data-full="./assets/train/wall-video-anpr.webp" aria-label="放大查看视频车号识别">
+            <img src="./assets/train/wall-video-anpr.webp" width="1920" height="1080" alt="视频车号识别：识别记录、车号、车次、识别置信度与抓拍图" loading="lazy" decoding="async">
           </button>
-          <figcaption><b>设备台账</b><small>EQUIPMENT</small></figcaption>
+          <figcaption><b>视频车号识别</b><small>ANPR</small></figcaption>
         </figure>
+        
+<figure class="wall-item">
+          <button class="shot-btn" type="button" data-full="./assets/train/wall-video-area-add.webp" aria-label="放大查看新增视频区域">
+            <img src="./assets/train/wall-video-area-add.webp" width="1920" height="1080" alt="新增视频区域弹窗：区域名称、所属产品仓与摄像头关联" loading="lazy" decoding="async">
+          </button>
+          <figcaption><b>新增区域</b><small>AREA · NEW</small></figcaption>
+        </figure>
+        
+<figure class="wall-item">
+          <button class="shot-btn" type="button" data-full="./assets/train/wall-rule.webp" aria-label="放大查看报警规则配置">
+            <img src="./assets/train/wall-rule.webp" width="1920" height="1080" alt="报警规则配置：规则名称、来源类型、报警分类、启用状态、生效时段与跨天设置" loading="lazy" decoding="async">
+          </button>
+          <figcaption><b>报警规则</b><small>ALARM RULE</small></figcaption>
+        </figure>
+        
+<figure class="wall-item">
+          <button class="shot-btn" type="button" data-full="./assets/train/wall-fault.webp" aria-label="放大查看设备故障">
+            <img src="./assets/train/wall-fault.webp" width="1920" height="1080" alt="设备故障：故障编号、设备、故障类型、发生时间、处理状态与处理人" loading="lazy" decoding="async">
+          </button>
+          <figcaption><b>设备故障</b><small>FAULT</small></figcaption>
+        </figure>
+        
+<figure class="wall-item">
+          <button class="shot-btn" type="button" data-full="./assets/train/wall-camera.webp" aria-label="放大查看摄像头管理">
+            <img src="./assets/train/wall-camera.webp" width="1920" height="1080" alt="摄像头管理：摄像头名称、区域、IP 地址、在线状态与操作" loading="lazy" decoding="async">
+          </button>
+          <figcaption><b>摄像头</b><small>CAMERA</small></figcaption>
+        </figure>
+      
       </div>
     </div>
 
-    <p class="wall-note"><b>ABOUT THIS WALL</b>这些页面共用同一套侧边导航、筛选条与表格密度，差异只在字段与图表：现场看状态，管理看记录，设备看台账。</p>
+    <p class="wall-note"><b>ABOUT THIS WALL</b>这十二个页面共用同一套侧边导航、筛选条与表格密度，差异只在字段与图表：现场看状态，管理看记录，设备看台账。</p>
   </section>
 
   <!-- 收尾 -->
