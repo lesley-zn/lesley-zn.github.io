@@ -62,7 +62,7 @@ body {
   left: 0; right: 0; top: 0;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   padding: 26px 34px;
   background: linear-gradient(180deg, rgba(8, 12, 9, .72) 0%, rgba(8, 12, 9, 0) 100%);
   pointer-events: none;
@@ -289,7 +289,6 @@ body.is-zoomed .case-artboard-image {
   .hero-lede { flex-direction: column; align-items: flex-start; gap: 8px; padding: 20px 18px; }
   .hero-lede span { text-align: left; }
   .hero-topbar { padding: 16px 18px; }
-  .hero-topbar span { display: none; }
   .case-tools { right: 14px; bottom: 14px; gap: 8px; }
   .case-tool { width: 42px; height: 42px; }
   .case-tool-tip { display: none; }
