@@ -11,3 +11,27 @@ body{background:#dfe6ec;color:#3b4854}.case-artboard{background:#f6f9fc}.case-he
 
 /* Carrier blue visual system */
 .case-hero{background:radial-gradient(ellipse at 90% 20%,#278ef6aa,transparent 60%),linear-gradient(140deg,#0c4f9b,#082d5c)}.dark{background:#123d68}.case-button{background:#fff;color:#0783ff}.case-button:hover{background:#e4f4ff}.scenario-list button.active{background:#dcefff;color:#0b6dce;border-color:#a9d9ff}.demo-new{color:#dcefff;border-color:#73b4f2}.phone,.hero-phones .phone{background:#20364c;border-color:#20364c}.phone:after,.live-phone:after{background:#20364c}.sage,.closing{background:#eef7ff}.illustration-system{background:linear-gradient(120deg,#e5f5ff,#f7fbff);border-color:#deecfa}.illustration-system h3{color:#397bb8}.illustration-system p{color:#869eb7}.color-dots i:first-child{background:#0783ff}.color-dots i:nth-child(2){background:#ffac22}.color-dots i:nth-child(3){background:#f1f7fd}.sample-buttons span{background:#0783ff}.sample-buttons span+span{color:#0783ff}.sample-pills span{background:#e9f6ff;color:#1188f2}.sample-pills span:nth-child(2){background:#fff3df;color:#eca42d}.sample-pills span:nth-child(3){background:#fff0ed;color:#f0806c}.hero-foot,.case-hero header{color:#a0c9ef}.hero-copy .eyebrow{color:#bedfff}.hero-copy p{color:#b8d8f5}.chapter-heading>p,.overview-grid p{color:#8298ae}.palette>div{border-color:#e2edf7}.palette>div:first-child{background:#0783ff}.palette>div:nth-child(2){background:#ffac22}.palette>div:nth-child(3){background:#f1f7fd}.closing .eyebrow,.closing p{color:#7b9cbe}.closing span{color:#a3bdd6}.case-footer{background:#f9fcff}.component-board{background:#eff7fe}.scenario-list button{color:#a3c5e6}.demo-copy>p{color:#b5d1eb}.demo-tip{color:#92b5d6}body{background:#e6f1fb;color:#233e59}
+
+/* 页脚只保留返回入口（去掉左侧署名与免责声明） */
+.case-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 34px 8% 30px;
+  min-height: 0;
+}
+.case-footer a {
+  position: static;
+  font-size: 14px;
+}
+@media (max-width: 700px) {
+  .case-footer {
+    padding: 26px 7% 40px;
+    justify-content: flex-start;
+  }
+  .case-footer a {
+    position: static;
+    margin-top: 0;
+    display: inline-block;
+  }
+}
