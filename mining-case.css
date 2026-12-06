@@ -157,8 +157,7 @@ body {
 body.is-zoomed .case-artboard {
   width: 1920px;
   max-width: none;
-  margin-left: 50%;
-  transform: translateX(-50%);
+  margin-left: max(0px, calc((100vw - 1920px) / 2));
 }
 
 body.is-zoomed .case-hero {
