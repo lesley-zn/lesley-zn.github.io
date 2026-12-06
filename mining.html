@@ -1,567 +1,109 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="智慧矿山无人运输设计案例：面向露天矿无人矿卡运输的云车路调度平台，包含项目背景、业务全景、设计目标、产品结构、视觉规范，以及运营大屏与调度后台的完整界面。">
-<title>智慧矿山无人运输 · 朱宁作品集</title>
-<link rel="icon" href="https://lesley-zn.github.io/personal-portfolio/assets/ui/cursor-black.svg">
-<link rel="stylesheet" href="./mining-case.css?v=dark-2026120616">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="智慧矿山无人运输设计案例：面向露天矿无人矿卡的云车路调度平台，含设计语言、产品结构、场景交互、场景设计、信息面板准则、动效节奏，以及运营大屏与调度后台的完整界面。">
+  <title>智慧矿山无人运输 · 朱宁作品集</title>
+  <link rel="icon" href="https://lesley-zn.github.io/personal-portfolio/assets/ui/cursor-black.svg">
+  <link rel="stylesheet" href="./mining-case.css?v=mine-2026120620">
 </head>
 <body id="top">
+  <main class="case-artboard" aria-label="智慧矿山无人运输项目设计画板">
+    <h1 class="case-visually-hidden">智慧矿山无人运输</h1>
 
-<main class="story">
-
-  <!-- 首屏 -->
-  <section class="hero" aria-label="项目首屏视觉">
-    <h1 class="sr-only">智慧矿山无人运输</h1>
-    <img src="./assets/mining/hero.webp" width="1920" height="1080" alt="智慧矿山无人运输平台首屏：露天矿运营总览大屏，采坑卫星图上叠加运输路径与车辆状态，四周为运量、周转与告警面板" fetchpriority="high" decoding="async">
-  </section>
-
-  <!-- 项目信息 -->
-  <section class="lede" aria-labelledby="lede-title">
-    <h2 class="lede-title" id="lede-title">智慧矿山无人运输<span>Autonomous Haulage · Cloud-Fleet-Road Dispatch</span></h2>
-    <p class="lede-copy">面向露天矿无人矿卡的云车路调度平台。用「任务」把矿卡、挖机、道路与破碎站串成一条可计算的运输链路：大屏让值班室看清车在哪、跑得怎么样，后台让调度员核对路怎么连、异常出在哪。界面数据为演示示意，不代表真实产量。</p>
-    <div class="lede-meta">
-      <div><b>项目类型</b><p>工业 B 端 · 云车路调度<br>可视化大屏 + 调度后台</p></div>
-      <div><b>工作内容</b><p>需求分析 / 业务建模<br>交互设计 / UI / 可视化</p></div>
-      <div><b>项目阶段</b><p>需求与设计方案阶段<br>界面稿与规范已产出</p></div>
-      <div><b>界面范围</b><p>1 个运营大屏<br>5 个后台与门户页面</p></div>
-    </div>
-  </section>
-
-  <!-- 01 项目背景 -->
-  <section class="ch" id="background">
-    <header class="ch-head">
-      <div>
-        <span class="ch-kick">About The Project</span>
-        <h2>项目背景</h2>
-      </div>
-      <b class="ch-no">01</b>
-    </header>
-
-    <div class="prose">
-      <p>露天矿的运输是一套连续运转的系统：挖机在装料点装车，无人矿卡沿主运输道重载驶向破碎站受料口，卸料后空载返回，按电量安排补能或前往排土场内排。一趟运输能否成立，取决于定位、通信、路侧与调度四层是否同时在线。</p>
-      <p>原始方案积累了大量界面，但缺少骨架：调度员靠人脑记住车辆、任务与道路的对应关系，装点、卸点、桩号三处口径不一致，异常要靠人工在几个系统之间来回切换才能定位。界面数量不少，却没有回答「这一趟跑得怎么样」。</p>
-      <p>本项目从业务链路反向梳理信息结构：先把一趟运输拆成五个环节，再确定每个环节系统做什么、人做什么，最后把结论沉淀到大屏与后台两套视图里。</p>
-    </div>
-
-    <div class="notes">
-      <div>
-        <b>01</b>
-        <h3>先有链路，再有界面</h3>
-        <p>把「装—运—卸—回—补能」作为骨架，界面只是这条链路在不同岗位上的投影。</p>
-      </div>
-      <div>
-        <b>02</b>
-        <h3>口径必须统一</h3>
-        <p>装料点、受料口、桩号、RSU 编号在大屏与后台用同一套命名，避免跨屏核对时产生歧义。</p>
-      </div>
-      <div>
-        <b>03</b>
-        <h3>人只做例外判断</h3>
-        <p>常态由系统自动执行，人保留接管与处置权；界面要把例外推到眼前，而不是埋进列表。</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 02 使用群体 -->
-  <section class="ch" id="users">
-    <header class="ch-head">
-      <div>
-        <span class="ch-kick">Product User Groups</span>
-        <h2>使用群体</h2>
-        <p class="note">同一条运输链路上有三种人：看现场的人、派任务的人、管系统的人。界面按「看 / 派 / 管」三种动作区分信息重点。</p>
-      </div>
-      <b class="ch-no">02</b>
-    </header>
-
-    <div class="roles">
-      <article>
-        <small>DISPATCHER</small>
-        <h3>调度员</h3>
-        <dl>
-          <dt>主要动作</dt>
-          <dd>看运量、派任务、处理告警</dd>
-          <dt>关注信息</dt>
-          <dd>车辆在线状态、任务进度、周转时间、路网阻断与告警分级。</dd>
-        </dl>
-      </article>
-      <article>
-        <small>DUTY OPERATOR</small>
-        <h3>值班长</h3>
-        <dl>
-          <dt>主要动作</dt>
-          <dd>盯大屏、看趋势、必要时接管</dd>
-          <dt>关注信息</dt>
-          <dd>当班运量、采坑全局态势、重点车辆、P1 停线事件与远程接管入口。</dd>
-        </dl>
-      </article>
-      <article>
-        <small>ADMIN &amp; VISITOR</small>
-        <h3>管理员与访客</h3>
-        <dl>
-          <dt>主要动作</dt>
-          <dd>管配置、查台账、只读浏览</dd>
-          <dt>关注信息</dt>
-          <dd>管理员维护角色与路网数据；访客仅看运营总览，不进入调度控制台。</dd>
-        </dl>
-      </article>
-    </div>
-  </section>
-
-  <!-- 03 业务全景 -->
-  <section class="ch" id="scene">
-    <header class="ch-head">
-      <div>
-        <span class="ch-kick">System &amp; Scene</span>
-        <h2>业务全景</h2>
-        <p class="note">一趟运输要成立，靠的不是一台车，而是定位、通信、路侧与调度四层同时在线。</p>
-      </div>
-      <b class="ch-no">03</b>
-    </header>
-
-    <figure class="shot">
-      <button class="shot-btn" type="button" data-full="./assets/mining/scene-board.webp" aria-label="放大查看业务全景展板">
-        <img src="./assets/mining/scene-board.webp" width="1920" height="1080" alt="业务全景展板：露天矿项目实景全景图，标注卫星与 RTK 基准站、5G 基站、路侧单元与中控室四类设施，左侧为四类设施的作用说明" decoding="async">
-      </button>
-      <figcaption>系统边界 · 卫星定位、5G 通信、路侧单元与中控调度共同支撑一台车跑完一趟</figcaption>
-    </figure>
-
-    <div class="notes">
-      <div>
-        <b>01</b>
-        <h3>定位决定能否对准</h3>
-        <p>卫星与 RTK 提供厘米级定位，矿卡在装料点能否对准铲斗、在受料口能否准确倒车，都依赖这一层。</p>
-      </div>
-      <div>
-        <b>02</b>
-        <h3>通信决定能否接管</h3>
-        <p>5G 与路侧单元沿主运输道布点，远程接管指令的时延必须低于人眼反应时间。</p>
-      </div>
-      <div>
-        <b>03</b>
-        <h3>调度决定能否闭环</h3>
-        <p>配车、派单、路径重算都在中控发生；装、卸、停、修是车辆必经的四个物理锚点。</p>
-      </div>
-    </div>
-
-    <figure class="shot">
-      <button class="shot-btn" type="button" data-full="./assets/mining/loop-board.webp" aria-label="放大查看业务闭环展板">
-        <img src="./assets/mining/loop-board.webp" width="1920" height="1080" alt="业务闭环展板：装料、重载运输、受料卸料、空载返回、补能内排五个环节横向排布，每环节标注系统动作，底部说明仅异常时人工远程接管" decoding="async">
-      </button>
-      <figcaption>业务闭环 · 五个环节各有系统动作，只有异常时才需要人介入</figcaption>
-    </figure>
-  </section>
-
-  <!-- 04 设计目标与思路 -->
-  <section class="ch" id="goals">
-    <header class="ch-head">
-      <div>
-        <span class="ch-kick">Design Goals &amp; Reasoning</span>
-        <h2>设计目标与思路</h2>
-        <p class="note">把四种业务动作翻译成三条设计判断，再由现场约束逐条推导出界面落点。</p>
-      </div>
-      <b class="ch-no">04</b>
-    </header>
-
-    <div class="goal">
-      <div>
-        <h3>业务动作</h3>
-        <ul>
-          <li>配车派单</li>
-          <li>运行监控</li>
-          <li>异常处置</li>
-          <li>台账核对</li>
-        </ul>
-      </div>
-      <div class="strategy">
-        <h3>设计策略</h3>
-        <ul>
-          <li>用任务收敛对象，不平铺车辆</li>
-          <li>用同一套状态语义贯穿两端</li>
-          <li>让异常与接管常驻，不藏在弹层</li>
-        </ul>
-      </div>
-      <div>
-        <h3>体验结果</h3>
-        <ul>
-          <li>链路清晰</li>
-          <li>口径一致</li>
-          <li>状态可见</li>
-          <li>处置可达</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="reason">
-      <div class="reason-row">
-        <div class="reason-cell">
-          <b>CONSTRAINT 01</b>
-          <h3>42 台矿卡同时运行，靠人盯不过来</h3>
-          <p>逐台查看状态不可行，值班室需要先看到结论，再按需下钻。</p>
-        </div>
-        <div class="reason-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h14M13 6l6 6-6 6"/></svg></div>
-        <div class="reason-cell">
-          <b>DECISION 01</b>
-          <h3>大屏先给结论，地图作为锚点</h3>
-          <p>运量与告警数字置左，采坑地图居中，明细落在下沿。</p>
-        </div>
-        <div class="reason-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h14M13 6l6 6-6 6"/></svg></div>
-        <div class="reason-cell is-landing">
-          <b>LANDING 01</b>
-          <h3>运营总览大屏</h3>
-          <p>当班运量、全局态势、车辆分布与告警同屏。</p>
+    <section class="case-hero" aria-label="项目首屏">
+      <div class="hero-frame">
+        <img class="hero-image" src="./assets/mining/hero.webp" width="1920" height="1080"
+             alt="智慧矿山无人运输平台首屏：露天矿运营总览大屏，采坑卫星图上叠加运输路径与车辆状态，四周围绕运量、周转与告警面板"
+             fetchpriority="high" decoding="async">
+        <div class="hero-topbar">
+          <span>Project overview</span>
+          <b>智慧矿山无人运输</b>
         </div>
       </div>
-
-      <div class="reason-row">
-        <div class="reason-cell">
-          <b>CONSTRAINT 02</b>
-          <h3>装点、卸点、桩号口径三处不一致</h3>
-          <p>同一段路在大屏与后台叫法不同，跨屏核对靠猜测。</p>
-        </div>
-        <div class="reason-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h14M13 6l6 6-6 6"/></svg></div>
-        <div class="reason-cell">
-          <b>DECISION 02</b>
-          <h3>一套对象，两端共用</h3>
-          <p>车辆、任务、路网、告警统一编号，地图与列表指向同一条数据。</p>
-        </div>
-        <div class="reason-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h14M13 6l6 6-6 6"/></svg></div>
-        <div class="reason-cell is-landing">
-          <b>LANDING 02</b>
-          <h3>调度控制台</h3>
-          <p>任务、路网、告警、台账四个视图共用一套编号。</p>
-        </div>
+      <div class="hero-lede">
+        <b>把一趟运输，跑成一条可计算的链路</b>
+        <span>Autonomous Haulage · Cloud-Fleet-Road Dispatch</span>
       </div>
+      <dl class="hero-meta">
+        <div><dt>项目类型</dt><dd>工业 B 端 · 云车路调度</dd></div>
+        <div><dt>工作内容</dt><dd>业务建模 / 交互 / UI / 可视化</dd></div>
+        <div><dt>界面范围</dt><dd>1 个运营大屏 + 6 个后台视图</dd></div>
+        <div><dt>设计系统</dt><dd>3 层结构 · 7 个视图 · 1 套规范</dd></div>
+      </dl>
+    </section>
 
-      <div class="reason-row">
-        <div class="reason-cell">
-          <b>CONSTRAINT 03</b>
-          <h3>异常必须秒级可见、可处置</h3>
-          <p>道路阻断或通信中断若被淹没在列表里，整条运输链就停摆。</p>
-        </div>
-        <div class="reason-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h14M13 6l6 6-6 6"/></svg></div>
-        <div class="reason-cell">
-          <b>DECISION 03</b>
-          <h3>颜色即语义，异常常驻</h3>
-          <p>P1 停线、P2 降效、P3 待处理用固定颜色与固定位置表达。</p>
-        </div>
-        <div class="reason-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h14M13 6l6 6-6 6"/></svg></div>
-        <div class="reason-cell is-landing">
-          <b>LANDING 03</b>
-          <h3>告警中心</h3>
-          <p>按级别分区，处置入口随告警常驻。</p>
-        </div>
-      </div>
-    </div>
-  </section>
+      <img class="case-artboard-image" src="./assets/mine/b01.webp" width="1920" height="1080" alt="设计语言：链路优先、口径统一、例外前置">
+      <img class="case-artboard-image" src="./assets/mine/b02.webp" width="1920" height="1080" alt="产品结构：六个业务模块与一套对象编号" loading="lazy" decoding="async">
+      <img class="case-artboard-image" src="./assets/mine/b03.webp" width="1920" height="1080" alt="产品框架：一级导航、二级导航、信息展示区与操作区" loading="lazy" decoding="async">
+      <img class="case-artboard-image" src="./assets/mine/b04.webp" width="1920" height="1080" alt="场景交互规则：鼠标悬停、拖拽、右键与滚轮" loading="lazy" decoding="async">
+      <img class="case-artboard-image" src="./assets/mine/b05.webp" width="1920" height="2987" alt="场景设计：采坑全景、三屏叠放与六个作业区细节" loading="lazy" decoding="async">
+      <img class="case-artboard-image" src="./assets/mine/b06.webp" width="1920" height="1080" alt="设备散点：聚合、散点与带车辆编号三级标签" loading="lazy" decoding="async">
+      <img class="case-artboard-image" src="./assets/mine/b07.webp" width="1920" height="1080" alt="信息面板设计准则：结论、依据与追溯" loading="lazy" decoding="async">
+      <img class="case-artboard-image" src="./assets/mine/b08.webp" width="1920" height="1280" alt="数据面板动效节奏：出现、保持与退出的时长与状态" loading="lazy" decoding="async">
+      <img class="case-artboard-image" src="./assets/mine/b09.webp" width="1920" height="1573" alt="运营大屏：结论、地图与告警压进一屏" loading="lazy" decoding="async">
+      <img class="case-artboard-image" src="./assets/mine/b10.webp" width="1920" height="1520" alt="调度后台：任务、路网、告警与车辆四个视图" loading="lazy" decoding="async">
+      <img class="case-artboard-image" src="./assets/mine/b11.webp" width="1920" height="1387" alt="门户工作台：班次上下文、今日计划与待我处理" loading="lazy" decoding="async">
+      <img class="case-artboard-image" src="./assets/mine/b12.webp" width="1920" height="880" alt="项目尾页：七个视图、三个层级与一套设计系统" loading="lazy" decoding="async">
+  </main>
 
-  <!-- 05 产品结构 -->
-  <section class="ch" id="structure">
-    <header class="ch-head">
-      <div>
-        <span class="ch-kick">Product Structure</span>
-        <h2>产品结构</h2>
-        <p class="note">登录分流角色，大屏给值班室看「车在哪」，后台给调度员看「路怎么连」，两端指向同一套对象。</p>
-      </div>
-      <b class="ch-no">05</b>
-    </header>
+  <nav class="case-tools" aria-label="项目浏览">
+    <a class="case-tool" href="./projects.html#mining" aria-label="返回项目">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 5.5 4 12l6.5 6.5"/><path d="M4 12h16"/></svg>
+      <span class="case-tool-tip" aria-hidden="true">返回项目</span>
+    </a>
+    <button class="case-tool" type="button" data-case-zoom aria-label="放大查看" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20.5 20.5"/><path d="M10.5 7.5v6M7.5 10.5h6"/></svg>
+      <span class="case-tool-tip" aria-hidden="true">放大查看</span>
+    </button>
+    <a class="case-tool" href="#top" aria-label="回到顶部">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19.5V4.5"/><path d="M5.5 11 12 4.5 18.5 11"/></svg>
+      <span class="case-tool-tip" aria-hidden="true">回到顶部</span>
+    </a>
+  </nav>
 
-    <figure class="shot">
-      <button class="shot-btn" type="button" data-full="./assets/mining/arch-board.webp" aria-label="放大查看产品结构展板">
-        <img src="./assets/mining/arch-board.webp" width="1920" height="1080" alt="产品结构展板：L-1 统一登录、L0 运营总览与门户工作台、L1 任务调度路网告警台账四视图，底部为横切设计规范" decoding="async">
-      </button>
-      <figcaption>L-1 / L0 / L1 三层结构 · 一套对象两端视图，横切规范贯穿全站</figcaption>
-    </figure>
+  <dialog class="lightbox" id="board-lightbox" aria-label="设计板大图">
+    <button class="lightbox-close" type="button" aria-label="关闭">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <img alt="">
+  </dialog>
 
-    <div class="notes">
-      <div>
-        <b>01</b>
-        <h3>入口做减法</h3>
-        <p>工号加密码单一入口，角色分为调度员、访客、管理员，登录后按角色进入对应视图。</p>
-      </div>
-      <div>
-        <b>02</b>
-        <h3>两端共用对象</h3>
-        <p>任务号、RSU 编号、桩号在地图与列表里是同一套标识，避免跨屏翻译。</p>
-      </div>
-      <div>
-        <b>03</b>
-        <h3>规范横切</h3>
-        <p>设计令牌、颜色语义、列表行高作为横切层，保证各视图的一致性不是靠人工对齐。</p>
-      </div>
-    </div>
-  </section>
+  <script>
+  (function () {
+    var zoomBtn = document.querySelector("[data-case-zoom]");
+    if (zoomBtn) {
+      zoomBtn.addEventListener("click", function () {
+        var on = document.body.classList.toggle("is-zoomed");
+        zoomBtn.setAttribute("aria-pressed", on ? "true" : "false");
+        if (on) window.scrollTo({ left: 0, top: window.scrollY });
+      });
+    }
 
-  <!-- 06 视觉规范 -->
-  <section class="ch" id="visual">
-    <header class="ch-head">
-      <div>
-        <span class="ch-kick">Visual Language</span>
-        <h2>视觉规范</h2>
-        <p class="note">深色底承载现场数据，荧光绿只留给「正常 / 在线 / 主操作」；每一条规范都能在三个页面里找到落点。</p>
-      </div>
-      <b class="ch-no">06</b>
-    </header>
+    var dialog = document.getElementById("board-lightbox");
+    var dialogImg = dialog ? dialog.querySelector("img") : null;
+    var closeBtn = dialog ? dialog.querySelector(".lightbox-close") : null;
 
-    <figure class="shot">
-      <button class="shot-btn" type="button" data-full="./assets/mining/spec-board.webp" aria-label="放大查看视觉规范展板">
-        <img src="./assets/mining/spec-board.webp" width="1920" height="1080" alt="视觉规范展板：颜色承载状态、四级字阶、列表只有一种行高三列规范，配色卡与 48 像素行高示例" decoding="async">
-      </button>
-      <figcaption>三条硬规范 · 颜色即语义、四级字阶、列表只有一种行高</figcaption>
-    </figure>
-
-    <div class="notes">
-      <div>
-        <b>01</b>
-        <h3>颜色承载状态</h3>
-        <p>绿＝在线 / 完成，琥珀＝降效 / 待处理，红＝停线 / 阻断，同一颜色在所有页面含义一致。</p>
-      </div>
-      <div>
-        <b>02</b>
-        <h3>列表只有一种行高</h3>
-        <p>表头与正文同为 48px，内容垂直居中；行首状态条固定 22px 并居中于行，不贴顶。</p>
-      </div>
-      <div>
-        <b>03</b>
-        <h3>规范写进设计系统</h3>
-        <p>令牌与组件沉淀为独立设计系统页，后台任务表、门户作业计划、告警列表三处实际生效。</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 07 门户工作台 -->
-  <section class="ch" id="workspace">
-    <header class="ch-head">
-      <div>
-        <span class="ch-kick">Workspace</span>
-        <h2>门户工作台</h2>
-        <p class="note">调度员每天的第一屏：班次上下文、今日计划、待我处理，先看与自己相关的事。</p>
-      </div>
-      <b class="ch-no">07</b>
-    </header>
-
-    <figure class="shot">
-      <button class="shot-btn" type="button" data-full="./assets/mining/workspace.webp" aria-label="放大查看门户工作台">
-        <img src="./assets/mining/workspace.webp" width="1920" height="1080" alt="门户工作台：顶部为当班运量与车辆概览，左侧为今日作业计划表，右侧为待我处理事项与实时动态" decoding="async">
-      </button>
-      <figcaption>门户工作台 · 班次上下文 + 今日计划 + 待我处理</figcaption>
-    </figure>
-
-    <div class="notes">
-      <div>
-        <b>01</b>
-        <h3>先给当班结论</h3>
-        <p>运量、在线车辆、任务数、告警数四项置顶，一屏交代当前班次的整体状态。</p>
-      </div>
-      <div>
-        <b>02</b>
-        <h3>计划按可执行顺序排</h3>
-        <p>作业计划表按物料、装点、卸点、进度排列，同一套行高规范沿用后台表格。</p>
-      </div>
-      <div>
-        <b>03</b>
-        <h3>待办与动态分开</h3>
-        <p>「待我处理」只放需要动作的事项，「实时动态」只做只读播报，两者不混排。</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 08 运营大屏 -->
-  <section class="ch" id="overview">
-    <header class="ch-head">
-      <div>
-        <span class="ch-kick">Control Room</span>
-        <h2>运营大屏</h2>
-        <p class="note">总览只回答三个问题：跑了多少、车在哪、有没有异常。所有面板围绕这三问排布。</p>
-      </div>
-      <b class="ch-no">08</b>
-    </header>
-
-    <figure class="shot">
-      <button class="shot-btn" type="button" data-full="./assets/mining/overview.webp" aria-label="放大查看运营总览大屏">
-        <img src="./assets/mining/overview.webp" width="1920" height="1080" alt="运营总览大屏：左侧当班运量与车辆状态面板，中央采坑卫星图叠加运输路径与车辆分布，右侧任务与告警列表，下方趋势曲线" decoding="async">
-      </button>
-      <figcaption>运营总览 · 结论在最左、地图是锚点、告警落在下沿</figcaption>
-    </figure>
-
-    <div class="notes">
-      <div>
-        <b>01</b>
-        <h3>结论放在最左</h3>
-        <p>当班运量、在线车辆、任务数、告警数先用数字给结论，值守人员扫一眼就知道今天跑得怎么样。</p>
-      </div>
-      <div>
-        <b>02</b>
-        <h3>中央场景是锚点</h3>
-        <p>采坑地图承载车辆分布与运输路径，视觉重心与判断依据是同一处，周围面板围绕它展开。</p>
-      </div>
-      <div>
-        <b>03</b>
-        <h3>明细落在下沿</h3>
-        <p>趋势曲线、运量对比与告警明细沿下沿分区，按行逐条核对，不与上方结论抢注意力。</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 09 调度后台 -->
-  <section class="ch" id="backoffice">
-    <header class="ch-head">
-      <div>
-        <span class="ch-kick">Dispatch Back-office</span>
-        <h2>调度后台</h2>
-        <p class="note">四个视图各回答一个问题：任务排得怎么样、路怎么连、异常在哪、车况如何。</p>
-      </div>
-      <b class="ch-no">09</b>
-    </header>
-
-    <figure class="shot">
-      <button class="shot-btn" type="button" data-full="./assets/mining/tasks.webp" aria-label="放大查看任务调度">
-        <img src="./assets/mining/tasks.webp" width="1920" height="1080" alt="任务调度后台：顶部任务统计，下方任务表按任务号、物料、装点、卸点、挖机、车辆、本班进度、优先级与状态排列" decoding="async">
-      </button>
-      <figcaption>任务调度 · 装点与卸点拆为两列，一屏一判断</figcaption>
-    </figure>
-
-    <figure class="shot">
-      <button class="shot-btn" type="button" data-full="./assets/mining/roadnet.webp" aria-label="放大查看路网与路侧">
-        <img src="./assets/mining/roadnet.webp" width="1920" height="1080" alt="路网与路侧后台：中央为二维平面路网拓扑图，标注节点、桩号、限速与阻断点，右侧为路侧单元列表" decoding="async">
-      </button>
-      <figcaption>路网与路侧 · 后台用二维拓扑表达「路怎么连」</figcaption>
-    </figure>
-
-    <div class="notes">
-      <div>
-        <b>01</b>
-        <h3>一张路网，两种视图</h3>
-        <p>大屏用等轴测表达「车在哪」，后台用平面拓扑表达「路怎么连」，共用节点编号与桩号。</p>
-      </div>
-      <div>
-        <b>02</b>
-        <h3>拓扑优先于实景</h3>
-        <p>后台是工程与调度视角，需要核对节点、路段、限速与阻断点，透视场景反而干扰判读。</p>
-      </div>
-      <div>
-        <b>03</b>
-        <h3>状态条居中于行</h3>
-        <p>路侧单元列表行首状态条与行内容垂直居中，两行文字同属一行，避免贴顶造成的跳动感。</p>
-      </div>
-    </div>
-
-    <figure class="shot">
-      <button class="shot-btn" type="button" data-full="./assets/mining/alarms.webp" aria-label="放大查看告警中心">
-        <img src="./assets/mining/alarms.webp" width="1920" height="1080" alt="告警中心：顶部按级别统计告警数量，下方告警列表按 P1 停线、P2 降效、P3 待处理分区，每行带状态色条与处置入口" decoding="async">
-      </button>
-      <figcaption>告警中心 · 按级别分区，处置入口随告警常驻</figcaption>
-    </figure>
-
-    <figure class="shot">
-      <button class="shot-btn" type="button" data-full="./assets/mining/fleet.webp" aria-label="放大查看车辆台账">
-        <img src="./assets/mining/fleet.webp" width="1920" height="1080" alt="车辆台账：顶部为车辆总数、在线、重载与空载统计，下方按车辆卡片展示载重、电量、周转时间与状态" decoding="async">
-      </button>
-      <figcaption>车辆台账 · 载重、电量、周转与状态一屏核对</figcaption>
-    </figure>
-  </section>
-
-  <!-- 10 结果与复盘 -->
-  <section class="ch" id="outcome">
-    <header class="ch-head">
-      <div>
-        <span class="ch-kick">Outcome &amp; Reflection</span>
-        <h2>结果与复盘</h2>
-        <p class="note">指标为设计目标示意，非实测数据。</p>
-      </div>
-      <b class="ch-no">10</b>
-    </header>
-
-    <div class="lede-inline">
-      <b>设计收敛</b>
-      <p>把分散的界面收敛成一条可核对的业务链路：一套对象、两端视图、横切规范。变化的是粒度，不变的是口径。</p>
-    </div>
-
-    <div class="notes">
-      <div>
-        <b>01</b>
-        <h3>链路比页面更重要</h3>
-        <p>先讲清一趟运输怎么跑，再谈界面怎么画，评审时业务方与研发对同一张图就能对齐。</p>
-      </div>
-      <div>
-        <b>02</b>
-        <h3>规范要能验证</h3>
-        <p>行高、语义色这些规范不只写在文档里，而是在三个页面同时生效，可以随时点开核对。</p>
-      </div>
-      <div>
-        <b>03</b>
-        <h3>明确不做的边界</h3>
-        <p>本阶段不做单车详情抽屉、不做移动端与亮色皮肤、不接真实生产数据，先把主链路讲清楚。</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="closing">
-    <h2>让一趟运输，跑成一条可计算的链路</h2>
-    <p>这个项目的取舍始终围绕一件事：值班室能不能在一屏之内完成「看到—判断—接管」，调度员能不能在一条路径里完成「配车—派单—处置」，跑完一个班次之后能不能在一页之内回答「这段跑得怎么样」。大屏与后台不是两种风格，而是同一条业务链路的两个视角。</p>
-    <div class="closing-links">
-      <a href="./projects.html#mining">← 返回全部项目</a>
-      <a href="#top">回到顶部 ↑</a>
-    </div>
-  </section>
-
-</main>
-
-<nav class="case-tools" aria-label="项目浏览">
-  <a class="case-tool" href="./projects.html#mining" aria-label="返回项目">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 5.5 4 12l6.5 6.5"/><path d="M4 12h16"/></svg>
-    <span class="case-tool-tip" aria-hidden="true">返回项目</span>
-  </a>
-  <button class="case-tool" type="button" data-case-zoom aria-label="放大查看" aria-pressed="false">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20.5 20.5"/><path d="M10.5 7.5v6M7.5 10.5h6"/></svg>
-    <span class="case-tool-tip" aria-hidden="true">放大查看</span>
-  </button>
-  <a class="case-tool" href="#top" aria-label="回到顶部">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19.5V4.5"/><path d="M5.5 11 12 4.5 18.5 11"/></svg>
-    <span class="case-tool-tip" aria-hidden="true">回到顶部</span>
-  </a>
-</nav>
-
-<dialog class="lightbox" id="shot-lightbox" aria-label="设计稿大图">
-  <button class="lightbox-close" type="button" aria-label="关闭">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-  </button>
-  <img alt="">
-</dialog>
-
-<script>
-(function () {
-  var zoomBtn = document.querySelector("[data-case-zoom]");
-  if (zoomBtn) {
-    zoomBtn.addEventListener("click", function () {
-      var on = document.body.classList.toggle("is-zoomed");
-      zoomBtn.setAttribute("aria-pressed", on ? "true" : "false");
-      if (on) window.scrollTo({ left: 0, top: window.scrollY });
+    document.querySelectorAll(".case-artboard-image").forEach(function (img) {
+      img.addEventListener("click", function () {
+        if (document.body.classList.contains("is-zoomed")) return;
+        if (!dialog || !dialogImg) return;
+        dialogImg.src = img.currentSrc || img.src;
+        dialogImg.alt = img.alt || "";
+        dialog.showModal();
+      });
     });
-  }
 
-  var dialog = document.getElementById("shot-lightbox");
-  var dialogImg = dialog ? dialog.querySelector("img") : null;
-  var closeBtn = dialog ? dialog.querySelector(".lightbox-close") : null;
-
-  document.querySelectorAll(".shot-btn").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      if (!dialog || !dialogImg) return;
-      dialogImg.src = btn.getAttribute("data-full");
-      dialogImg.alt = btn.querySelector("img") ? btn.querySelector("img").alt : "";
-      if (typeof dialog.showModal === "function") dialog.showModal();
-    });
-  });
-
-  if (closeBtn && dialog) {
-    closeBtn.addEventListener("click", function () { dialog.close(); });
-    dialog.addEventListener("click", function (e) {
-      if (e.target === dialog) dialog.close();
-    });
-  }
-})();
-</script>
+    if (closeBtn && dialog) {
+      closeBtn.addEventListener("click", function () { dialog.close(); });
+    }
+    if (dialog) {
+      dialog.addEventListener("click", function (e) {
+        if (e.target === dialog) dialog.close();
+      });
+    }
+  })();
+  </script>
 </body>
 </html>
