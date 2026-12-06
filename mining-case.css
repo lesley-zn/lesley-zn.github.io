@@ -1140,3 +1140,141 @@ body.is-zoomed .story {
     transition: none;
   }
 }
+
+/* ============================================================
+   深色主题 · 第 6 案例专属
+   与站内其余案例区分：深绿黑底 + 荧光绿强调，界面图直接落在暗场里。
+   仅覆盖颜色与少量装饰，布局与响应式规则保持不变。
+   ============================================================ */
+
+:root {
+  --ink: #e9f2ed;
+  --ink-2: #b9c8c1;
+  --ink-3: #8b9a93;
+  --ink-4: #63716a;
+  --line: rgba(255, 255, 255, 0.09);
+  --line-2: rgba(255, 255, 255, 0.07);
+  --paper: #0a100e;
+  --paper-2: #101a17;
+  --blue: #57d98a;
+  --blue-2: #86f35c;
+  --cyan: #a3e635;
+  --deep: #060b09;
+  --deep-2: #0d1714;
+}
+
+html {
+  background: #0a100e;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.story {
+  background: var(--paper);
+}
+
+.hero {
+  background: var(--paper);
+}
+
+.hero img {
+  border-bottom: 1px solid var(--line);
+}
+
+/* 章节编号：绿色描边，暗场里作为唯一的高饱和点缀 */
+.ch-no {
+  -webkit-text-stroke: 1px rgba(134, 243, 92, 0.34);
+}
+
+/* 英文小标前加一枚绿点 */
+.ch-kick::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 9px;
+  border-radius: 50%;
+  background: var(--blue-2);
+  vertical-align: 2px;
+}
+
+/* 卡片组：用细线分隔，底色比页面略亮一档 */
+.roles,
+.tree {
+  background: var(--line);
+  border-color: var(--line);
+}
+
+.roles article,
+.tree article {
+  background: var(--paper-2);
+}
+
+.spec-block {
+  background: var(--paper-2);
+  border-color: var(--line);
+}
+
+.spec-block.is-deep {
+  background: var(--deep-2);
+  border-color: rgba(134, 243, 92, 0.24);
+}
+
+.path {
+  background: var(--paper-2);
+  border-color: var(--line);
+}
+
+.state-row span {
+  background: var(--paper-2);
+  border-color: var(--line);
+}
+
+.sample-btn {
+  color: #06120c;
+}
+
+.sample-btn.is-ghost {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.18);
+  color: var(--ink-2);
+}
+
+.sample-field {
+  background: var(--paper-2);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.table-sample th {
+  background: var(--paper-2);
+}
+
+.swatches i {
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: none;
+}
+
+.reason-arrow {
+  color: rgba(255, 255, 255, 0.26);
+}
+
+/* 浮动工具：暗场里的半透明圆钮 */
+.case-tool {
+  background: rgba(16, 26, 23, 0.86);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: var(--ink);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.case-tool:hover,
+.case-tool:focus-visible {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(134, 243, 92, 0.42);
+}
+
+.lightbox img {
+  background: var(--paper);
+}
