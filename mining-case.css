@@ -154,12 +154,15 @@ body {
   background: var(--paper);
 }
 
-body.is-zoomed .case-artboard,
-body.is-zoomed .case-hero {
+body.is-zoomed .case-artboard {
   width: 1920px;
   max-width: none;
   margin-left: 50%;
   transform: translateX(-50%);
+}
+
+body.is-zoomed .case-hero {
+  width: 100%;
 }
 
 body.is-zoomed .case-artboard-image {
